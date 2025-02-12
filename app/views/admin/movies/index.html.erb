@@ -1,0 +1,28 @@
+<h1>Movies List</h1>
+
+<%= link_to 'New Movie', new_admin_movie_path %>
+
+<table>
+  <thead>
+    <tr>
+      <th>Title</th>
+      <th>Genre</th>
+      <th>Rating</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @movies.each do |movie| %>
+      <tr>
+        <td><%= movie.title %></td>
+        <td><%= movie.genre %></td>
+        <td><%= movie.rating %></td>
+        <td>
+          <%= link_to 'Show', admin_movie_path(movie) %> |
+          <%= link_to 'Edit', edit_admin_movie_path(movie) %> |
+          <%= link_to 'Delete', admin_movie_path(movie), method: :delete, data: { confirm: 'Are you sure?' } %>
+        </td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
