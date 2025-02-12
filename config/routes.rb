@@ -1,4 +1,11 @@
 Rails.application.routes.draw do
+  namespace :admin do
+    resources :movies
+    resources :users
+    resources :admins
+    resources :tickets
+    resources :shows
+  end
   resources :tickets
   resources :shows
   resources :movies
