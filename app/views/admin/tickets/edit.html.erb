@@ -1,0 +1,22 @@
+<h1>Book a Ticket</h1>
+
+<%= form_with(model: @ticket, url: tickets_path) do |form| %>
+  <% if @ticket.errors.any? %>
+    <div class="error_explanation">
+      <ul>
+        <% @ticket.errors.full_messages.each do |msg| %>
+          <li><%= msg %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="field">
+    <%= form.label :show_id %>
+    <%= form.collection_select :show_id, Show.all, :id, :name, prompt: 'Select a show' %>
+  </div>
+
+  <%= form.submit 'Update Ticket' %>
+<% end %>
+
+<%= link_to 'Back to Shows', shows_path %>

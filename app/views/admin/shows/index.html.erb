@@ -1,0 +1,34 @@
+<h1>All Shows</h1>
+
+<table>
+  <thead>
+  <tr>
+    <th>Show ID</th>
+    <th>Movie Name</th>
+    <th>Date</th>
+    <th>Time</th>
+    <th>Seats Available</th>
+    <th>Ticket Price</th>
+    <th>Actions</th>
+  </tr>
+  </thead>
+  <tbody>
+  <% @shows.each do |show| %>
+    <tr>
+      <td><%= show.id %></td>
+      <td><%= show.movie.title %></td>
+      <td><%= show.date %></td>
+      <td><%= show.time.strftime("%I:%M %p") %></td>
+      <td><%= show.seats_available %></td>
+      <td>$<%= show.ticket_price %></td>
+      <td>
+        <%= link_to 'View', admin_show_path(show), class: 'btn btn-info' %>
+        <%= link_to 'Edit', edit_admin_show_path(show), class: 'btn btn-warning' %>
+        <%= link_to 'Delete', admin_show_path(show), method: :delete, data: { confirm: 'Are you sure?' }, class: 'btn btn-danger' %>
+      </td>
+    </tr>
+  <% end %>
+  </tbody>
+</table>
+
+<%= link_to 'Create New Show', new_admin_show_path, class: 'btn btn-success' %>

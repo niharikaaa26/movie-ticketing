@@ -1,0 +1,17 @@
+<p style="color: green"><%= notice %></p>
+
+<% content_for :title, "Admins" %>
+
+<h1>Welcome to Admin Dashboard</h1>
+
+<h2>Movies</h2>
+<%= link_to "Manage Movies", admin_movies_path %>
+
+<h2>Shows</h2>
+<%= link_to "Manage Shows", admin_shows_path %>
+
+<h2>Users</h2>
+<%= link_to "Manage Users", admin_users_path %>
+
+<h2>Tickets</h2>
+<%= link_to "Manage Tickets", admin_tickets_path %>

@@ -4,13 +4,30 @@
 
 <h1>Movies</h1>
 
-<div id="movies">
+<h1>Available Movies</h1>
+
+<table>
+  <thead>
+  <tr>
+    <th>Title</th>
+    <th>Genre</th>
+    <th>Duration</th>
+    <th>Release Date</th>
+    <th>Actions</th>
+  </tr>
+  </thead>
+
+  <tbody>
   <% @movies.each do |movie| %>
-    <%= render movie %>
-    <p>
-      <%= link_to "Show this movie", movie %>
-    </p>
+    <tr>
+      <td><%= movie.title %></td>
+      <td><%= movie.genre %></td>
+      <td><%= movie.duration %> mins</td>
+      <td><%= movie.release_date %></td>
+      <td><%= link_to 'View Details', movie_path(movie) %></td>
+    </tr>
   <% end %>
-</div>
+  </tbody>
+</table>
 
 <%= link_to "New movie", new_movie_path %>

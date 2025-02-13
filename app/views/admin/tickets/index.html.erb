@@ -1,0 +1,36 @@
+<h1>Your Tickets</h1>
+
+<%= link_to 'New Ticket', new_admin_ticket_path, class: "btn btn-primary" %>
+
+<% if @tickets.any? %>
+  <table>
+    <thead>
+    <tr>
+      <th>ID</th>
+      <th>Movie</th>
+      <th>User</th>
+      <th>Confirmation Number</th>
+      <th>Status</th>
+    </tr>
+    </thead>
+    <tbody>
+    <% @tickets.each do |ticket| %>
+      <tr>
+        <td><%= ticket.id %></td>
+        <td><%= ticket.user_id %></td>
+        <td><%= ticket.show_id %></td>
+        <td><%= ticket.user.name %></td>
+        <td><%= ticket.confirmation_number %></td>
+        <td><%= ticket.status %></td>
+        <td>
+          <%= link_to "Show", admin_ticket_path(ticket) %> |
+          <%= link_to "Edit", edit_admin_ticket_path(ticket) %> |
+          <%= link_to "Delete", admin_ticket_path(ticket), method: :delete, data: { confirm: "Are you sure?" } %>
+        </td>
+      </tr>
+    <% end %>
+    </tbody>
+  </table>
+<% else %>
+  <p>No tickets found.</p>
+<% end %>
