@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_02_10_233844) do
+ActiveRecord::Schema[8.0].define(version: 2025_02_14_081235) do
   create_table "admins", force: :cascade do |t|
     t.string "username"
     t.string "name"
@@ -63,6 +63,7 @@ ActiveRecord::Schema[8.0].define(version: 2025_02_10_233844) do
     t.string "credit_card"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.string "password_digest"
   end
 
   add_foreign_key "shows", "movies"
