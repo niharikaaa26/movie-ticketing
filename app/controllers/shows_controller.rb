@@ -3,7 +3,8 @@ class ShowsController < ApplicationController
 
   # GET /shows or /shows.json
   def index
-    @shows = Show.all
+    @movie = Movie.find(params[:movie_id])
+    @shows = @movie.shows
   end
 
   # GET /shows/1 or /shows/1.json
@@ -21,16 +22,13 @@ class ShowsController < ApplicationController
 
   # POST /shows or /shows.json
   def create
-    @show = Show.new(show_params)
-
-    respond_to do |format|
-      if @show.save
-        format.html { redirect_to @show, notice: "Show was successfully created." }
-        format.json { render :show, status: :created, location: @show }
-      else
-        format.html { render :new, status: :unprocessable_entity }
-        format.json { render json: @show.errors, status: :unprocessable_entity }
-      end
+    @movie = Movie.find(params[:show][:movie_id])  # Fetch movie by ID
+    @show = @movie.shows.build(show_params)        # Associate show with movie
+  
+    if @show.save
+      redirect_to movie_shows_path(@movie), notice: "Show created successfully."
+    else
+      render :new, status: :unprocessable_entity
     end
   end
 
