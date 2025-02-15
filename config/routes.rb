@@ -1,10 +1,12 @@
 Rails.application.routes.draw do
-  root 'landing#index'
+  root "landing#index"
 
-  resources :users, only: [:show, :edit, :update, :destroy, :index]
+  get "signup", to: "users#new", as: "user_signup"
+  devise_for :users, controllers: { sessions: 'sessions' }
+  resources :users, only: [ :show, :create, :edit, :update, :destroy, :index ]
 
   devise_for :admins, controllers: {
-    sessions: 'admin/sessions'
+    sessions: "admin/sessions"
   }
 
 
@@ -12,12 +14,13 @@ Rails.application.routes.draw do
     root to: "admin/dashboard#index", as: :authenticated_admin_root
   end
 
-  devise_for :users
+
 
   resources :tickets
   resources :shows
   resources :movies
   resources :admins, only: [:index, :show, :edit, :update]
+  resources :home, only: [:index]
 
   namespace :admin do
     resources :movies
@@ -29,13 +32,22 @@ Rails.application.routes.draw do
     # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.
     # Can be used by load balancers and uptime monitors to verify that the app is live.
 
-    get 'signup', to: "users#new", as: 'signup'
-    get 'login', to: 'sessions#new'
-    post 'login', to: 'sessions#create'
+    get "login", to: "sessions#new"
+    post "login", to: "sessions#create"
     # delete 'logout', to: 'sessions#destroy'
-    get 'logout', to: "sessions#destroy", as: 'logout'
-
+    get "logout", to: "sessions#destroy", as: "logout"
 
     get "up", to: "rails/health#show", as: :rails_health_check
   end
+
+  # get "home", to: "home#index", as: "home_index"
+  # get "users/signup", to: "users#new", as: "user_signup"
+  get "login", to: "sessions#new", as: "user_login"
+  post "login", to: "sessions#create"
+  # delete 'logout', to: 'sessions#destroy'
+  get "logout", to: "sessions#destroy", as: "user_logout"
+
+
+  # get "up", to: "rails/health#show", as: :rails_health_check
+
 end
