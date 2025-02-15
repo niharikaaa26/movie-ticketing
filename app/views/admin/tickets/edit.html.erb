@@ -1,0 +1,29 @@
+<h1>Edit Ticket</h1>
+
+<%= form_with(model: [:admin, @ticket], local: true) do |form| %>
+  <div class="field">
+    <%= form.label :user_id, "User" %>
+    <%= form.collection_select :user_id, User.all, :id, :username %>
+  </div>
+
+  <div class="field">
+    <%= form.label :show_id, "Movie Show" %>
+    <%= form.collection_select :show_id, Show.all, :id, :show_details %>
+  </div>
+
+  <div class="field">
+    <%= form.label :confirmation_number, "Confirmation Number" %>
+    <%= form.text_field :confirmation_number, value: @ticket.confirmation_number, readonly: true %>
+  </div>
+
+  <div class="field">
+    <%= form.label :status, "Status" %>
+    <%= form.select :status, ["Booked", "Cancelled"] %>
+  </div>
+
+  <div class="actions">
+    <%= form.submit "Update Ticket", class: "btn btn-primary" %>
+  </div>
+<% end %>
+
+<%= link_to 'Back to ticket list', admin_tickets_path, class: "btn btn-secondary" %>

@@ -1,0 +1,34 @@
+<h1>Edit Show</h1>
+
+<%= form_with(model: [:admin, @show], local: true) do |form| %>
+<div class="field">
+    <%= form.label :movie_id, "Movie" %>
+    <%= form.collection_select :movie_id, @movies, :id, :title %>
+  </div>
+
+  <div class="field">
+    <%= form.label :date %>
+    <%= form.date_field :date, value: @show.date %>
+  </div>
+
+  <div class="field">
+    <%= form.label :time %>
+    <%= form.time_field :time, value: @show.time.strftime("%H:%M") %>
+  </div>
+
+  <div class="field">
+    <%= form.label :seats_available %>
+    <%= form.number_field :seats_available, value: @show.seats_available %>
+  </div>
+
+  <div class="field">
+    <%= form.label :ticket_price %>
+    <%= form.number_field :ticket_price, step: 0.01, value: @show.ticket_price %>
+  </div>
+
+  <div class="actions">
+    <%= form.submit "Update Show"%>
+  </div>
+<% end %>
+
+<%= link_to 'Back', admin_shows_path %>

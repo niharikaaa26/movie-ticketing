@@ -1,70 +1,58 @@
 class AdminsController < ApplicationController
-  before_action :set_admin, only: %i[ show edit update destroy ]
+  before_action :set_admin, only: %i[edit update show]
+  before_action :authenticate_admin!
+  before_action :set_admin, only: [:show, :edit, :update, :destroy]
+  before_action :check_admin_destroy, only: [:destroy]
 
-  # GET /admins or /admins.json
-  def index
-    @admins = Admin.all
-  end
+    def index
+      @admins = Admin.all
+    end
 
-  # GET /admins/1 or /admins/1.json
-  def show
-  end
+    def show; end
 
-  # GET /admins/new
-  def new
-    @admin = Admin.new
-  end
+    def new
+      @admin = Admin.new
+    end
 
-  # GET /admins/1/edit
-  def edit
-  end
-
-  # POST /admins or /admins.json
-  def create
-    @admin = Admin.new(admin_params)
-
-    respond_to do |format|
+    def create
+      @admin = Admin.new(admin_params)
       if @admin.save
-        format.html { redirect_to @admin, notice: "Admin was successfully created." }
-        format.json { render :show, status: :created, location: @admin }
+        redirect_to @admin, notice: 'Admin was successfully created.'
       else
-        format.html { render :new, status: :unprocessable_entity }
-        format.json { render json: @admin.errors, status: :unprocessable_entity }
+        render :new
       end
     end
-  end
 
-  # PATCH/PUT /admins/1 or /admins/1.json
-  def update
-    respond_to do |format|
+    def edit; end
+
+    def update
       if @admin.update(admin_params)
-        format.html { redirect_to @admin, notice: "Admin was successfully updated." }
-        format.json { render :show, status: :ok, location: @admin }
+        redirect_to @admin, notice: 'Admin profile was successfully updated.'
       else
-        format.html { render :edit, status: :unprocessable_entity }
-        format.json { render json: @admin.errors, status: :unprocessable_entity }
+        render :edit
+      end
+    end
+
+    def destroy
+      @admin.destroy
+      redirect_to admins_url, notice: 'Admin was successfully deleted.'
+    end
+
+    private
+
+    def set_admin
+      #@admin = Admin.find(params[:id])
+    end
+
+    def admin_params
+      params.require(:admin).permit(:username, :name, :email, :password, :password_confirmation)
+    end
+
+    def check_admin_destroy
+      if @admin.username == email
+        flash[:alert] = "Admin account cannot be deleted."
+        redirect_to admins_path
       end
     end
   end
 
-  # DELETE /admins/1 or /admins/1.json
-  def destroy
-    @admin.destroy!
-
-    respond_to do |format|
-      format.html { redirect_to admins_path, status: :see_other, notice: "Admin was successfully destroyed." }
-      format.json { head :no_content }
-    end
-  end
-
-  private
-    # Use callbacks to share common setup or constraints between actions.
-    def set_admin
-      @admin = Admin.find(params.expect(:id))
-    end
-
-    # Only allow a list of trusted parameters through.
-    def admin_params
-      params.expect(admin: [ :username, :name, :email, :password ])
-    end
-end

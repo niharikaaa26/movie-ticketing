@@ -1,5 +1,6 @@
 class User < ApplicationRecord
-  has_secure_password
+
+  devise :database_authenticatable, :registerable, :recoverable, :rememberable, :validatable
 
   validates :username, presence: true, uniqueness: true
   validates :password, presence: true, uniqueness: true
@@ -12,4 +13,10 @@ class User < ApplicationRecord
   # Associations
   has_many :bookings
   has_many :tickets, dependent: :destroy
+
+    # Prevents storing real credit card numbers
+    # def masked_credit_card
+    #   "**** **** **** " + credit_card[-4..-1]
+    # end
+
 end

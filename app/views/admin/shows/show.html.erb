@@ -1,0 +1,12 @@
+<h1>Show Details</h1>
+<p><strong>Movie:</strong> <%= @show.movie.title %></p>
+<p><strong>Date:</strong> <%= @show.date %></p>
+<p><strong>Time:</strong>
+  <%= @show.time.present? ? @show.time.strftime("%I:%M %p") : "Not Available" %>
+</p>
+
+<p><strong>Seats Available:</strong> <%= @show.seats_available %></p>
+<p><strong>Ticket Price:</strong> $<%= @show.ticket_price %></p>
+
+<%= link_to 'Edit Show', edit_admin_show_path(@show) %> |
+<%= link_to 'Back to Show List', admin_shows_path%>

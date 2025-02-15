@@ -1,0 +1,27 @@
+<p style="color: green"><%= notice %></p>
+
+<% content_for :title, "Admins" %>
+
+<h1>Welcome to Admin Dashboard</h1>
+
+<h2>Movie Details</h2>
+<%= link_to "Manage Movies", admin_movies_path %>
+
+<h2>Show Details</h2>
+<%= link_to "Manage Shows", admin_shows_path %>
+
+<h2>User Details</h2>
+<%= link_to "Manage Users", admin_users_path %>
+
+<h2>Ticket Details</h2>
+<%= link_to "Manage Tickets", admin_tickets_path %>
+
+<hr>
+
+<!-- Sign Out Link -->
+<%= javascript_include_tag "application", "data-turbo-track": "reload" %>
+
+<%= link_to "Logout", destroy_admin_session_path, method: :delete, data: { turbo: false } %>
+
+
+
