@@ -1,4 +1,5 @@
-class Admin::TicketsController < ApplicationController
+module Admin
+class TicketsController < Admin::BaseController
   before_action :set_ticket, only: [:show,:edit, :update, :destroy]
 
   def index
@@ -51,4 +52,5 @@ class Admin::TicketsController < ApplicationController
   def ticket_params
     params.require(:ticket).permit(:user_id, :show_id, :confirmation_number, :status)
   end
+end
 end

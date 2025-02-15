@@ -3,13 +3,6 @@ class UsersController < ApplicationController
   before_action :authenticate_user!
   before_action :correct_user, only: %i[show edit update]
 
-  private
-
-  def correct_user
-    @user = User.find(params[:id])
-    redirect_to root_path, alert: "Access denied!" unless @user == current_user
-  end
-
   def show
     redirect_to root_path unless current_user == @user
   end
@@ -29,6 +22,10 @@ class UsersController < ApplicationController
 
   def set_user
     @user = User.find(params[:id])
+  end
+
+  def correct_user
+    redirect_to root_path, alert: "Access denied!" unless @user == current_user
   end
 
   def user_params

@@ -1,4 +1,5 @@
-class Admin::DashboardController < ApplicationController
+module Admin
+class DashboardController <  Admin::BaseController
   before_action :authenticate_admin!
   # def index
   #   render template: "admin/index"
@@ -11,4 +12,5 @@ class Admin::DashboardController < ApplicationController
     @admin = Admin.all # Fetch all admin records
   end
 
+end
 end

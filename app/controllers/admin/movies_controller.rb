@@ -1,4 +1,5 @@
-class Admin::MoviesController < ApplicationController
+module Admin
+class MoviesController < Admin::BaseController
   before_action :authenticate_admin!
 
   skip_before_action :verify_authenticity_token, only: [:destroy]
@@ -58,4 +59,6 @@ class Admin::MoviesController < ApplicationController
   def movie_params
     params.require(:movie).permit(:title, :release_date, :rating, :duration, :genre, :language)
   end
+end
+
 end

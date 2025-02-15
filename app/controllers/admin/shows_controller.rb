@@ -1,13 +1,18 @@
 # app/controllers/admin/shows_controller.rb
-class Admin::ShowsController < ApplicationController
-  before_action :set_show, only: [:show, :edit, :update, :destroy]
-  before_action :set_movies, only: [:new, :edit]
+module Admin
+  class ShowsController < Admin::BaseController
+    before_action :set_show
+    before_action :set_movies, only: [:new, :edit]
 
   def index
     @shows = Show.includes(:movie).all
   end
 
   def show
+    @show = Show.find_by(id: params[:id])
+    unless @show
+      redirect_to admin_shows_path, alert: "Movie not found."
+    end
   end
 
   def new
@@ -26,7 +31,8 @@ class Admin::ShowsController < ApplicationController
   def edit
   end
 
-  def update
+
+    def update
     if @show.update(show_params)
       redirect_to admin_shows_path, notice: 'Show updated successfully.'
     else
@@ -52,4 +58,5 @@ class Admin::ShowsController < ApplicationController
   def show_params
     params.require(:show).permit(:movie_id, :date, :time, :seats_available, :ticket_price)
   end
+end
 end

@@ -1,4 +1,5 @@
-class Admin::UsersController < ApplicationController
+module Admin
+class UsersController < Admin::BaseController
   before_action :set_user, only: [:show, :edit, :update, :destroy]
 
   # Show all users
@@ -55,4 +56,5 @@ class Admin::UsersController < ApplicationController
   def user_params
     params.require(:user).permit(:username, :name, :email, :password, :password_confirmation, :phone_number, :address, :credit_card)
   end
+end
 end
