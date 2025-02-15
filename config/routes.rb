@@ -1,5 +1,5 @@
 Rails.application.routes.draw do
-  devise_for :admin
+  devise_for :admin, controllers: { sessions: 'admin/sessions' }
   authenticated :admin do
     root to: "admin/dashboard#index", as: :authenticated_admin_root
   end
@@ -10,15 +10,16 @@ Rails.application.routes.draw do
   resources :shows
   resources :movies
   resources :users
-  resources :admins
+  resources :admins, only: [:index, :show, :edit, :update]
 
   namespace :admin do
     root "dashboard#index"
     resources :movies
     resources :shows
-    resources :users, except: [:destroy]
+    resources :users
     resources :tickets
   end
+
 
   get "up", to: "rails/health#show", as: :rails_health_check
 end

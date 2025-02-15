@@ -1,22 +1,29 @@
 <h1>Book a Ticket</h1>
 
-<%= form_with(model: @ticket, url: tickets_path) do |form| %>
-  <% if @ticket.errors.any? %>
-    <div class="error_explanation">
-      <ul>
-        <% @ticket.errors.full_messages.each do |msg| %>
-          <li><%= msg %></li>
-        <% end %>
-      </ul>
-    </div>
-  <% end %>
-
+<%= form_with(model: @ticket, url: admin_tickets_path, local: true) do |f| %>
   <div class="field">
-    <%= form.label :show_id %>
-    <%= form.collection_select :show_id, Show.all, :id, :name, prompt: 'Select a show' %>
+    <%= f.label :user_id, "User" %>
+    <%= f.collection_select :user_id, User.all, :id, :username, prompt: "Select a User" %>
   </div>
 
-  <%= form.submit 'Book Ticket' %>
+  <div class="field">
+    <%= f.label :show_id, "Movie Show" %>
+    <%= f.collection_select :show_id, Show.all, :id,:movie.title,  prompt: "Select a Show" %>
+  </div>
+
+  <div class="field">
+    <%= f.label :confirmation_number, "Confirmation Number" %>
+    <%= f.text_field :confirmation_number, value: SecureRandom.hex(6), readonly: true %>
+  </div>
+
+  <div class="field">
+    <%= f.label :status, "Status" %>
+    <%= f.select :status, ["Booked", "Cancelled"], prompt: "Select Status" %>
+  </div>
+
+  <div class="actions">
+    <%= f.submit "Book Ticket", class: "btn btn-primary" %>
+  </div>
 <% end %>
 
-<%= link_to 'Back to Shows', shows_path %>
+<%= link_to "Back to Tickets", admin_tickets_path, class: "btn btn-secondary" %>

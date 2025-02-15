@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_02_13_051042) do
+ActiveRecord::Schema[8.0].define(version: 2025_02_15_001959) do
   create_table "admins", force: :cascade do |t|
     t.string "username"
     t.string "name"
@@ -29,7 +29,7 @@ ActiveRecord::Schema[8.0].define(version: 2025_02_13_051042) do
   create_table "movies", force: :cascade do |t|
     t.string "title"
     t.string "genre"
-    t.integer "duration"
+    t.string "duration"
     t.string "language"
     t.string "rating"
     t.date "release_date"

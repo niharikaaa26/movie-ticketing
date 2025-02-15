@@ -1,4 +1,7 @@
 class Admin::MoviesController < ApplicationController
+  before_action :authenticate_admin!
+
+  skip_before_action :verify_authenticity_token, only: [:destroy]
   def index
     @movies = Movie.all
   end
@@ -38,14 +41,14 @@ class Admin::MoviesController < ApplicationController
   end
 
   def destroy
-    @movie = Movie.find_by(id: params[:id])
-    if @movie
-      @movie.destroy
-      redirect_to admin_movies_path, notice: "Movie deleted successfully."
-    else
-      redirect_to admin_movies_path, alert: "Movie not found."
+    @movie = Movie.find(params[:id])
+    @movie.destroy
+    respond_to do |format|
+      format.html { redirect_to admin_movies_path, notice: 'Movie was successfully deleted.' }
+      format.json { head :no_content }
     end
   end
+
 
 
   private

@@ -23,9 +23,11 @@
         <td><%= ticket.confirmation_number %></td>
         <td><%= ticket.status %></td>
         <td>
-          <%= link_to "Show", admin_ticket_path(ticket) %> |
-          <%= link_to "Edit", edit_admin_ticket_path(ticket) %> |
-          <%= link_to "Delete", admin_ticket_path(ticket), method: :delete, data: { confirm: "Are you sure?" } %>
+          <div style="display: flex; gap: 5px;">
+            <%= button_to 'View', admin_ticket_path(ticket), class: "btn btn-primary" %>
+            <%= button_to 'Edit', edit_admin_ticket_path(ticket), class: "btn btn-warning" %>
+            <%= button_to "Delete", admin_ticket_path(ticket), method: :delete, class: "btn btn-danger", turbo: false %>
+          </div>
         </td>
       </tr>
     <% end %>

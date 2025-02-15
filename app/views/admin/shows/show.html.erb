@@ -8,5 +8,5 @@
 <p><strong>Seats Available:</strong> <%= @show.seats_available %></p>
 <p><strong>Ticket Price:</strong> $<%= @show.ticket_price %></p>
 
-<%= link_to 'Edit', edit_admin_show_path(@show), class: 'btn btn-warning' %>
-<%= link_to 'Back', admin_shows_path, class: 'btn btn-secondary' %>
+<%= link_to 'Edit Show', edit_admin_show_path(@show) %> |
+<%= link_to 'Back to Show List', admin_shows_path%>

@@ -38,10 +38,14 @@ class Admin::UsersController < ApplicationController
 
   # Deleting a user
   def destroy
-    @user.destroy
-    redirect_to admin_users_path, notice: 'User deleted successfully.'
+    if @user.destroy
+      flash[:notice] = "User was successfully deleted."
+      redirect_to admin_users_path
+    else
+      flash[:alert] = "Failed to delete user."
+      redirect_to admin_user_path(@user)
+    end
   end
-
   private
 
   def set_user
