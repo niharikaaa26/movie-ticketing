@@ -21,16 +21,14 @@ class TicketsController < ApplicationController
 
   # POST /tickets or /tickets.json
   def create
-    @ticket = Ticket.new(ticket_params)
+    @show = Show.find(params[:show_id])
 
-    respond_to do |format|
-      if @ticket.save
-        format.html { redirect_to @ticket, notice: "Ticket was successfully created." }
-        format.json { render :show, status: :created, location: @ticket }
-      else
-        format.html { render :new, status: :unprocessable_entity }
-        format.json { render json: @ticket.errors, status: :unprocessable_entity }
-      end
+    if @show.movie.released? && @show.available?
+      ticket = @show.tickets.create(user: current_user) # Assuming Devise for authentication
+      @show.update(seats_available: @show.seats_available - 1)
+      redirect_to show_path(@show), notice: "Ticket purchased successfully!"
+    else
+      redirect_to show_path(@show), alert: "Ticket purchase failed."
     end
   end
 

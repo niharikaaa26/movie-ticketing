@@ -2,15 +2,34 @@
 
 <% content_for :title, "Movies" %>
 
-<h1>Movies</h1>
-
-<div id="movies">
+<h1>Available Movies</h1>
+<table>
+  <tr>
+    <th>Title</th>
+    <th>Genre</th>
+    <th>Duration</th>
+    <th>Language</th>
+    <th>Rating</th>
+    <th>Release Date</th>
+    <th>Details</th>
+    <th>Shows</th>
+  </tr>
   <% @movies.each do |movie| %>
-    <%= render movie %>
-    <p>
+    <tr>
+      <td><%= movie.title %></td>
+      <td><%= movie.genre %></td>
+      <td><%= movie.duration %> min</td>
+      <td><%= movie.language %></td>
+      <td><%= movie.rating %></td>
+      <td><%= movie.release_date %></td>
+      <td>
       <%= link_to "Show this movie", movie %>
-    </p>
+      </td>
+      <td>
+        <%= link_to "View Shows", movie_shows_path(movie) %>
+      </td>
+    </tr>
   <% end %>
-</div>
-
+</table>
 <%= link_to "New movie", new_movie_path %>
+

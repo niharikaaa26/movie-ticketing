@@ -12,8 +12,9 @@
   <% end %>
 
   <div>
-    <%= form.label :movie_id, style: "display: block" %>
-    <%= form.text_field :movie_id %>
+    <%= form.label :movie_id, "Select Movie", style: "display: block" %>
+    <%= form.collection_select(:movie_id, Movie.all, :id, :title, prompt: "Choose a Movie") %>
+
   </div>
 
   <div>

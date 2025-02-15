@@ -4,15 +4,23 @@ Rails.application.routes.draw do
   resources :users, only: [:show, :edit, :update, :destroy]
 
   namespace :admin do
-    resources :movies
+    resources :movies do
+      resources :shows, only: [:index]
+    end    
     resources :users
     resources :admins
     resources :tickets
-    resources :shows
+    resources :shows do
+      resources :tickets, only: [:create]
+    end
   end
   resources :tickets
-  resources :shows
-  resources :movies
+  resources :shows do
+    resources :tickets, only: [:create]
+  end
+  resources :movies do
+    resources :shows, only: [:index]
+  end  
   resources :users
   resources :admins
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
