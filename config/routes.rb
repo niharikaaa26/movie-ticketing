@@ -19,6 +19,14 @@ Rails.application.routes.draw do
     resources :users
     resources :tickets
   end
+  Rails.application.routes.draw do
+    resources :tickets do
+      member do
+        patch :cancel
+      end
+    end
+  end
+
 
 
   get "up", to: "rails/health#show", as: :rails_health_check

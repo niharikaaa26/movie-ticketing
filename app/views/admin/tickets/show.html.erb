@@ -1,12 +1,17 @@
 <h1>Ticket Details</h1>
-<p><strong>Confirmation Number:</strong> <%= @ticket.confirmation_number %></p>
-<p><strong>Movie:</strong> <%= @ticket.show.movie.title %></p>
-<p><strong>Show Date:</strong> <%= @ticket.show.date %></p>
-<p><strong>Show Time:</strong> <%= @ticket.show.time %></p>
-<p><strong>Status:</strong> <%= @ticket.status %></p>
-<p><strong>User:</strong> <%= @ticket.user.username %></p>
-<p><strong>Email:</strong> <%= @ticket.user.email %></p>
-<p><strong>Phone:</strong> <%= @ticket.user.phone_number %></p>
 
-<%= link_to 'Cancel Ticket', cancel_ticket_path(@ticket), method: :patch, data: { confirm: 'Are you sure you want to cancel this ticket?' } %>
-<%= link_to 'Back to Tickets', tickets_path %>
+<% if @ticket %>
+  <p><strong>Confirmation Number:</strong> <%= @ticket.confirmation_number || "N/A" %></p>
+  <p><strong>Movie:</strong> <%= @ticket.show&.movie&.title || "N/A" %></p>
+  <p><strong>Show Date:</strong> <%= @ticket.show&.date || "N/A" %></p>
+  <p><strong>Show Time:</strong> <%= @ticket.show&.time || "N/A" %></p>
+  <p><strong>Status:</strong> <%= @ticket.status || "N/A" %></p>
+  <p><strong>User:</strong> <%= @ticket.user&.username || "N/A" %></p>
+  <p><strong>Email:</strong> <%= @ticket.user&.email || "N/A" %></p>
+  <p><strong>Phone:</strong> <%= @ticket.user&.phone_number || "N/A" %></p>
+
+  <%= link_to 'Edit Ticket', edit_admin_ticket_path(@ticket) %> |
+  <%= link_to 'Back to Tickets', tickets_path %>
+<% else %>
+  <p>Ticket not found.</p>
+<% end %>

@@ -23,8 +23,8 @@
       <td>$<%= show.ticket_price %></td>
       <td>
         <div style="display: flex; gap: 5px;">
-          <%= button_to 'View', admin_show_path(show), class: "btn btn-primary" %>
-          <%= button_to 'Edit', edit_admin_show_path(show), class: "btn btn-warning" %>
+          <%= link_to 'View', admin_show_path(show), class: "btn btn-primary" %>
+          <%= link_to 'Edit', edit_admin_show_path(show), class: "btn btn-warning" %>
           <%= button_to "Delete", admin_show_path(show), method: :delete, class: "btn btn-danger", turbo: false %>
         </div>
       </td>

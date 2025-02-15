@@ -1,22 +1,29 @@
-<h1>Book a Ticket</h1>
+<h1>Edit Ticket</h1>
 
-<%= form_with(model: @ticket, url: tickets_path) do |form| %>
-  <% if @ticket.errors.any? %>
-    <div class="error_explanation">
-      <ul>
-        <% @ticket.errors.full_messages.each do |msg| %>
-          <li><%= msg %></li>
-        <% end %>
-      </ul>
-    </div>
-  <% end %>
-
+<%= form_with(model: [:admin, @ticket], local: true) do |form| %>
   <div class="field">
-    <%= form.label :show_id %>
-    <%= form.collection_select :show_id, Show.all, :id, :name, prompt: 'Select a show' %>
+    <%= form.label :user_id, "User" %>
+    <%= form.collection_select :user_id, User.all, :id, :username %>
   </div>
 
-  <%= form.submit 'Update Ticket' %>
+  <div class="field">
+    <%= form.label :show_id, "Movie Show" %>
+    <%= form.collection_select :show_id, Show.all, :id, :show_details %>
+  </div>
+
+  <div class="field">
+    <%= form.label :confirmation_number, "Confirmation Number" %>
+    <%= form.text_field :confirmation_number, value: @ticket.confirmation_number, readonly: true %>
+  </div>
+
+  <div class="field">
+    <%= form.label :status, "Status" %>
+    <%= form.select :status, ["Booked", "Cancelled"] %>
+  </div>
+
+  <div class="actions">
+    <%= form.submit "Update Ticket", class: "btn btn-primary" %>
+  </div>
 <% end %>
 
-<%= link_to 'Back to Shows', shows_path %>
+<%= link_to 'Back to ticket list', admin_tickets_path, class: "btn btn-secondary" %>

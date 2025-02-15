@@ -1,5 +1,4 @@
-<h1>Book a Ticket</h1>
-
+<h1>Create Ticket</h1>
 <%= form_with(model: @ticket, url: admin_tickets_path, local: true) do |f| %>
   <div class="field">
     <%= f.label :user_id, "User" %>
@@ -8,7 +7,7 @@
 
   <div class="field">
     <%= f.label :show_id, "Movie Show" %>
-    <%= f.collection_select :show_id, Show.all, :id,:movie.title,  prompt: "Select a Show" %>
+    <%= f.collection_select :show_id, Show.includes(:movie), :id, :show_details, prompt: "Select a Show" %>
   </div>
 
   <div class="field">
@@ -18,7 +17,7 @@
 
   <div class="field">
     <%= f.label :status, "Status" %>
-    <%= f.select :status, ["Booked", "Cancelled"], prompt: "Select Status" %>
+    <%= f.select :status, ["Booked"], prompt: "Select Status" %>
   </div>
 
   <div class="actions">
@@ -26,4 +25,4 @@
   </div>
 <% end %>
 
-<%= link_to "Back to Tickets", admin_tickets_path, class: "btn btn-secondary" %>
+<%= link_to 'Back to Ticket List', admin_tickets_path %>

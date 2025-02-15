@@ -1,14 +1,13 @@
-<h1>Your Tickets</h1>
-
-<%= link_to 'New Ticket', new_admin_ticket_path, class: "btn btn-primary" %>
+<h1>All Tickets</h1>
 
 <% if @tickets.any? %>
   <table>
     <thead>
     <tr>
       <th>ID</th>
-      <th>Movie</th>
       <th>User</th>
+      <th>Show ID</th>
+      <th>Username</th>
       <th>Confirmation Number</th>
       <th>Status</th>
     </tr>
@@ -24,8 +23,8 @@
         <td><%= ticket.status %></td>
         <td>
           <div style="display: flex; gap: 5px;">
-            <%= button_to 'View', admin_ticket_path(ticket), class: "btn btn-primary" %>
-            <%= button_to 'Edit', edit_admin_ticket_path(ticket), class: "btn btn-warning" %>
+            <%= link_to 'View', admin_ticket_path(ticket), class: "btn btn-primary" %>
+            <%= link_to 'Edit', edit_admin_ticket_path(ticket), class: "btn btn-warning" %>
             <%= button_to "Delete", admin_ticket_path(ticket), method: :delete, class: "btn btn-danger", turbo: false %>
           </div>
         </td>
@@ -36,3 +35,5 @@
 <% else %>
   <p>No tickets found.</p>
 <% end %>
+
+<%= link_to 'New Ticket', new_admin_ticket_path, class: "btn btn-primary" %>
