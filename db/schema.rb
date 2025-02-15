@@ -29,7 +29,7 @@ ActiveRecord::Schema[8.0].define(version: 2025_02_15_001959) do
   create_table "movies", force: :cascade do |t|
     t.string "title"
     t.string "genre"
-    t.string "duration"
+    t.integer "duration"
     t.string "language"
     t.string "rating"
     t.date "release_date"
@@ -68,6 +68,7 @@ ActiveRecord::Schema[8.0].define(version: 2025_02_15_001959) do
     t.string "credit_card"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.string "password_digest"
     t.string "encrypted_password", default: "", null: false
     t.string "reset_password_token"
     t.datetime "reset_password_sent_at"

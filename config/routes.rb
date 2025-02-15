@@ -1,4 +1,7 @@
 Rails.application.routes.draw do
+
+  root 'home#index'
+  resources :users, only: [:show, :edit, :update, :destroy]
   devise_for :admin, controllers: { sessions: 'admin/sessions' }
   authenticated :admin do
     root to: "admin/dashboard#index", as: :authenticated_admin_root
@@ -13,21 +16,22 @@ Rails.application.routes.draw do
   resources :admins, only: [:index, :show, :edit, :update]
 
   namespace :admin do
-    root "dashboard#index"
     resources :movies
-    resources :shows
     resources :users
+    resources :admins
     resources :tickets
-  end
-  Rails.application.routes.draw do
-    resources :tickets do
-      member do
-        patch :cancel
-      end
-    end
-  end
+    resources :shows
 
 
+  # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.
+  # Can be used by load balancers and uptime monitors to verify that the app is live.
+
+  get 'signup', to: "users#new", as: 'signup'
+  get 'login', to: 'sessions#new'
+  post 'login', to: 'sessions#create'
+  # delete 'logout', to: 'sessions#destroy'
+  get 'logout', to: "sessions#destroy", as: 'logout'
 
   get "up", to: "rails/health#show", as: :rails_health_check
-end
+  end
+  end

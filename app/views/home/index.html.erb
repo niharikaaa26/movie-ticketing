@@ -1,0 +1,15 @@
+<p id=”notice”><%= notice %></p>
+<div align="center">
+  <h1>Movie Ticketing System </h1>
+  <p>Book Movie tickets</p>
+  <% if current_user %>
+    Logged in as <%= current_user.name %>.<br><br>
+    <%= link_to 'View all movies', movies_path %><br>
+    <%= link_to 'View profile', user_path(current_user.id) %><br>
+    <%= link_to 'View booking history', ticket_path(current_user.id) %><br>
+    <%= link_to 'Logout', logout_path %>
+  <% else %>
+    <%= link_to "Signup", signup_path %> or
+    <%= link_to "Login", login_path %>
+  <% end %>
+</div>
