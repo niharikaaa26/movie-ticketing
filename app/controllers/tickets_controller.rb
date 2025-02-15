@@ -14,13 +14,14 @@ class TicketsController < ApplicationController
   end
 
   def create
-    @show = Show.find(ticket_params[:show_id])
-    @ticket = current_user.tickets.new(ticket_params.merge(status: 'Booked'))
+    @show = Show.find(params[:show_id])
 
-    if @ticket.save
-      redirect_to @ticket, notice: 'Ticket successfully booked!'
+    if @show.movie.released? && @show.available?
+      ticket = @show.tickets.create(user: current_user) # Assuming Devise for authentication
+      @show.update(seats_available: @show.seats_available - 1)
+      redirect_to show_path(@show), notice: "Ticket purchased successfully!"
     else
-      render :new, alert: 'There was an error booking your ticket.'
+      redirect_to show_path(@show), alert: "Ticket purchase failed."
     end
   end
 
