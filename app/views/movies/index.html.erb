@@ -136,7 +136,7 @@
       </tbody>
     </table>
 
-    <%= link_to "Back to Home Page", home_index_path, class: "back-link" %>
+    <%= link_to "Back to Home Page", (current_user&.username == "Admin" ? admin_dashboard_path : home_index_path), class: "back-link" %>
   </div>
 
 </body>
