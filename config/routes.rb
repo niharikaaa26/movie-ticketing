@@ -36,7 +36,7 @@ Rails.application.routes.draw do
       resources :tickets, only: [:create]
     end
   end
-  resources :tickets
+  resources :tickets, only: [:index, :destroy]
   resources :shows do
     resources :tickets, only: [:create]
   end
