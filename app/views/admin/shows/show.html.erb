@@ -7,6 +7,14 @@
 
 <p><strong>Seats Available:</strong> <%= @show.seats_available %></p>
 <p><strong>Ticket Price:</strong> $<%= @show.ticket_price %></p>
-
+<% if @show.movie.released? && @show.available? %>
+  <% if @show.tickets.exists?(user: current_user) %>
+    <p>You have already purchased a ticket for this show.</p>
+  <% else %>
+    <%= link_to 'Purchase Ticket', show_tickets_path(@show), method: :post, class: 'btn btn-primary' %>
+  <% end %>
+<% else %>
+  <p>Tickets are not available for this show.</p>
+<% end %>
 <%= link_to 'Edit Show', edit_admin_show_path(@show) %> |
 <%= link_to 'Back to Show List', admin_shows_path%>
