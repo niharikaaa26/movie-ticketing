@@ -13,14 +13,17 @@ class ApplicationController < ActionController::Base
       @current_user = nil
     end
   end
+
   def authenticate_user!
     unless current_user
       redirect_to login_path, alert: "You need to sign in first."
     end
   end
+
   def logged_in?
     !!current_user
   end
+
   def after_sign_in_path_for(resource)
     if resource.is_a?(Admin)
       authenticated_admin_root_path  # Redirects admin after login
