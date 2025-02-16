@@ -16,26 +16,28 @@ class TicketsController < ApplicationController
 
   def create
     @show = Show.find(params[:show_id])
-
-    # Ensure the movie is released and the show is available
-    if @show.movie.released? && @show.available?
-      # Create a new ticket for the user and show
-      ticket = @show.tickets.new(user: current_user, status: 'Booked')
-
-      # Generate a unique confirmation_number
-      begin
-        ticket.confirmation_number = SecureRandom.hex(10)
-      end while Ticket.exists?(confirmation_number: ticket.confirmation_number)
-
-      # Save the ticket and update available seats
-      if ticket.save
-        @show.update(seats_available: @show.seats_available - 1)
-        redirect_to show_path(@show), notice: "Ticket purchased successfully!"
-      else
-        redirect_to show_path(@show), alert: "Error purchasing ticket."
+    quantity = params[:quantity].to_i
+  
+    if @show.movie.released? && @show.available? && @show.seats_available >= quantity
+      Ticket.transaction do
+        quantity.times do
+          ticket = @show.tickets.new(user: current_user, status: 'Booked')
+  
+          # Generate unique confirmation number
+          begin
+            ticket.confirmation_number = SecureRandom.hex(10)
+          end while Ticket.exists?(confirmation_number: ticket.confirmation_number)
+  
+          ticket.save!
+        end
+  
+        # Deduct seats from the show
+        @show.update!(seats_available: @show.seats_available - quantity)
       end
+  
+      redirect_to show_path(@show), notice: "#{quantity} ticket(s) purchased successfully!"
     else
-      redirect_to show_path(@show), alert: "Tickets are not available."
+      redirect_to show_path(@show), alert: "Not enough tickets available."
     end
   end
 
