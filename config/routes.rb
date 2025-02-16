@@ -85,10 +85,6 @@ Rails.application.routes.draw do
   # Tickets (User can view their tickets)
   resources :tickets, only: [:index, :show]
 
-  # User Authentication Routes
-  get "login", to: "sessions#new", as: "user_login"
-  post "login", to: "sessions#create"
-  get "logout", to: "sessions#destroy", as: "user_logout"
 
   # Home Page Route
   get "home", to: "home#index", as: "home"
