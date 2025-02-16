@@ -1,35 +1,109 @@
-<p style="color: green"><%= notice %></p>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= content_for :title %></title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f4f9;
+      margin: 0;
+      padding: 0;
+    }
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+    .notice {
+      color: green;
+      text-align: center;
+      font-size: 1.2em;
+      margin-bottom: 20px;
+    }
+    h1 {
+      text-align: center;
+      color: #2c3e50;
+    }
+    table {
+      width: 100%;
+      margin-top: 20px;
+      border-collapse: collapse;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+    th, td {
+      padding: 12px;
+      text-align: left;
+      border-bottom: 1px solid #ddd;
+    }
+    th {
+      background-color: #3498db;
+      color: white;
+    }
+    td a {
+      padding: 8px 12px;
+      background-color: #2980b9;
+      color: white;
+      text-decoration: none;
+      border-radius: 5px;
+    }
+    td a:hover {
+      background-color: #1d6fa5;
+    }
+    .back-link {
+      display: block;
+      text-align: center;
+      margin-top: 30px;
+      font-size: 1.2em;
+      color: #3498db;
+      text-decoration: none;
+    }
+    .back-link:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
 
-<% content_for :title, "Movies" %>
+  <div class="container">
+    <p class="notice"><%= notice %></p>
+    <h1>Available Movies</h1>
+    
+    <table>
+      <thead>
+        <tr>
+          <th>Title</th>
+          <th>Genre</th>
+          <th>Duration</th>
+          <th>Language</th>
+          <th>Rating</th>
+          <th>Release Date</th>
+          <th>Shows</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @movies.each do |movie| %>
+          <tr>
+            <td><%= movie.title %></td>
+            <td><%= movie.genre %></td>
+            <td><%= movie.duration %> min</td>
+            <td><%= movie.language %></td>
+            <td><%= movie.rating %></td>
+            <td><%= movie.release_date %></td>
+            <td>
+              <%= link_to "View Available Shows", movie_shows_path(movie) %>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
 
-<h1>Available Movies</h1>
-<table>
-  <tr>
-    <th>Title</th>
-    <th>Genre</th>
-    <th>Duration</th>
-    <th>Language</th>
-    <th>Rating</th>
-    <th>Release Date</th>
-    <th>Details</th>
-    <th>Shows</th>
-  </tr>
-  <% @movies.each do |movie| %>
-    <tr>
-      <td><%= movie.title %></td>
-      <td><%= movie.genre %></td>
-      <td><%= movie.duration %> min</td>
-      <td><%= movie.language %></td>
-      <td><%= movie.rating %></td>
-      <td><%= movie.release_date %></td>
-      <td>
-      <%= link_to "Show this movie", movie %>
-      </td>
-      <td>
-        <%= link_to "View Shows", movie_shows_path(movie) %>
-      </td>
-    </tr>
-  <% end %>
-</table>
-<%= link_to "New movie", new_movie_path %>
+    <%= link_to "Back to Home Page", home_index_path, class: "back-link" %>
+  </div>
+
+</body>
+</html>
+
+<%# <%= link_to "New movie", new_movie_path %> 
 

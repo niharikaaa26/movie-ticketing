@@ -1,17 +1,93 @@
-<h1>My Tickets</h1>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Tickets</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f4f9;
+      margin: 0;
+      padding: 0;
+    }
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+    h1 {
+      text-align: center;
+      color: #2c3e50;
+      margin-bottom: 40px;
+    }
+    .ticket-list {
+      background-color: #fff;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+    .ticket-list ul {
+      list-style-type: none;
+      padding: 0;
+    }
+    .ticket-list li {
+      padding: 10px;
+      border-bottom: 1px solid #ddd;
+      font-size: 1.2em;
+    }
+    .ticket-list li:last-child {
+      border-bottom: none;
+    }
+    .ticket-list strong {
+      color: #3498db;
+    }
+    .no-tickets {
+      text-align: center;
+      font-size: 1.2em;
+      color: #e74c3c;
+    }
+    .back-links {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      margin-top: 40px;
+    }
+    .back-links a {
+      font-size: 1.2em;
+      color: #3498db;
+      text-decoration: none;
+    }
+    .back-links a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
 
-<% if @tickets.any? %>
-  <ul>
-    <% @tickets.each do |ticket| %>
-      <li>
-        🎟 Ticket for <strong><%= ticket.show.movie.title %></strong> 
-        on <%= ticket.show.date %> at <%= ticket.show.time %> 
-      </li>
-    <% end %>
-  </ul>
-<% else %>
-  <p>No tickets booked yet.</p>
-<% end %>
+  <div class="container">
+    <h1>My Tickets</h1>
 
-<%= link_to "Back to Profile", user_path(@user) %>
-<%= link_to "Back to Home", home_index_path %>
+    <div class="ticket-list">
+      <% if @tickets.any? %>
+        <ul>
+          <% @tickets.each do |ticket| %>
+            <li>
+              🎟 Ticket for <strong><%= ticket.show.movie.title %></strong> 
+              on <%= ticket.show.date %> at <%= ticket.show.time %> 
+            </li>
+          <% end %>
+        </ul>
+      <% else %>
+        <p class="no-tickets">No tickets booked yet.</p>
+      <% end %>
+    </div>
+
+    <div class="back-links">
+      <%= link_to "Go to Profile", user_path(@user) %>
+      <%= link_to "Back to Home", home_index_path %>
+    </div>
+  </div>
+
+</body>
+</html>
