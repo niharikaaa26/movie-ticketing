@@ -2,8 +2,14 @@ Rails.application.routes.draw do
   root "landing#index"
 
   get "signup", to: "users#new", as: "user_signup"
-  devise_for :users, controllers: { sessions: 'sessions' }
-  resources :users, only: [ :show, :create, :edit, :update, :destroy, :index ]
+  post "signup", to: "users#create"
+
+  get "login", to: "sessions#new", as: "user_login"
+  post "login", to: "sessions#create"
+  get "logout", to: "sessions#destroy", as: "user_logout"
+
+  resources :users, only: [ :show, :edit, :update, :destroy ]
+
 
   devise_for :admins, controllers: {
     sessions: "admin/sessions"
@@ -53,10 +59,10 @@ Rails.application.routes.draw do
 
   # get "home", to: "home#index", as: "home_index"
   # get "users/signup", to: "users#new", as: "user_signup"
-  get "login", to: "sessions#new", as: "user_login"
-  post "login", to: "sessions#create"
-  # delete 'logout', to: 'sessions#destroy'
-  get "logout", to: "sessions#destroy", as: "user_logout"
+  # get "login", to: "sessions#new", as: "user_login"
+  # post "login", to: "sessions#create"
+  # # delete 'logout', to: 'sessions#destroy'
+  # get "logout", to: "sessions#destroy", as: "user_logout"
 
 
   # get "up", to: "rails/health#show", as: :rails_health_check

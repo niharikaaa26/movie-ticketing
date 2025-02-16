@@ -1,9 +1,9 @@
 class User < ApplicationRecord
-
-  devise :database_authenticatable, :registerable, :recoverable, :rememberable, :validatable
+  has_secure_password
+  #devise :database_authenticatable, :registerable, :recoverable, :rememberable, :validatable
 
   validates :username, presence: true, uniqueness: true
-  validates :password, presence: true, uniqueness: true
+  validates :password, presence: true, uniqueness: true, length: { minimum: 6 }
   validates :name, presence: true, uniqueness: false
   validates :email, presence: true, uniqueness: true
   validates :phone_number, presence: true
