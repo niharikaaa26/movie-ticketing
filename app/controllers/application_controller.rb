@@ -14,6 +14,12 @@ class ApplicationController < ActionController::Base
     end
   end
 
+  def authenticate_user!
+    unless current_user
+      redirect_to login_path, alert: "You need to sign in first."
+    end
+  end
+
   def logged_in?
     !!current_user
   end
