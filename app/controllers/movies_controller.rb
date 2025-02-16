@@ -1,5 +1,6 @@
 class MoviesController < ApplicationController
-  before_action :set_movie, only: %i[ show edit update destroy ]
+  before_action :set_movie, only: %i[show edit update destroy]
+  before_action :authenticate_admin!, only: %i[new create edit update destroy]
 
   # GET /movies or /movies.json
   def index
@@ -60,11 +61,14 @@ class MoviesController < ApplicationController
   private
     # Use callbacks to share common setup or constraints between actions.
     def set_movie
-      @movie = Movie.find(params.expect(:id))
+      @movie = Movie.find(params[:id])
     end
 
     # Only allow a list of trusted parameters through.
     def movie_params
       params.expect(movie: [ :title, :genre, :duration, :language, :rating, :release_date ])
+    end
+    def authenticate_admin!
+      redirect_to movies_path, alert: "Access denied!" unless current_user&.username == "Admin"
     end
 end

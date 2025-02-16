@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title><%= content_for :title %></title>
+  <title>Movies</title>
   <style>
     body {
       font-family: Arial, sans-serif;
@@ -47,6 +47,7 @@
       color: white;
       text-decoration: none;
       border-radius: 5px;
+      margin-right: 5px;
     }
     td a:hover {
       background-color: #1d6fa5;
@@ -62,6 +63,27 @@
     .back-link:hover {
       text-decoration: underline;
     }
+    .admin-buttons {
+      margin: 20px 0;
+      text-align: center;
+    }
+    .admin-buttons a {
+      margin: 10px;
+      padding: 10px 15px;
+      background-color: #27ae60;
+      color: white;
+      text-decoration: none;
+      border-radius: 5px;
+    }
+    .admin-buttons a:hover {
+      background-color: #219150;
+    }
+    .delete-button {
+      background-color: #e74c3c !important;
+    }
+    .delete-button:hover {
+      background-color: #c0392b !important;
+    }
   </style>
 </head>
 <body>
@@ -69,7 +91,13 @@
   <div class="container">
     <p class="notice"><%= notice %></p>
     <h1>Available Movies</h1>
-    
+
+    <% if current_user&.username == "Admin" %>
+      <div class="admin-buttons">
+        <%= link_to "New Movie", new_movie_path %>
+      </div>
+    <% end %>
+
     <table>
       <thead>
         <tr>
@@ -80,6 +108,9 @@
           <th>Rating</th>
           <th>Release Date</th>
           <th>Shows</th>
+          <% if current_user&.username == "Admin" %>
+            <th>Actions</th>
+          <% end %>
         </tr>
       </thead>
       <tbody>
@@ -94,6 +125,12 @@
             <td>
               <%= link_to "View Available Shows", movie_shows_path(movie) %>
             </td>
+            <% if current_user&.username == "Admin" %>
+              <td>
+                <%= link_to "Edit", edit_movie_path(movie), class: "edit-button" %>
+                <%= link_to "Delete", movie_path(movie), method: :delete, data: { confirm: "Are you sure?" }, class: "delete-button" %>
+              </td>
+            <% end %>
           </tr>
         <% end %>
       </tbody>
@@ -104,6 +141,3 @@
 
 </body>
 </html>
-
-<%# <%= link_to "New movie", new_movie_path %> 
-
