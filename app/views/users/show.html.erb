@@ -3,6 +3,7 @@
 <%= render @user %>
 
 <div>
+  <%= link_to "View My Tickets", tickets_user_path(@user) %>
   <%= link_to "Edit this user", edit_user_path(@user) %> |
   <%= link_to "Back to users", users_path %> |
   <%= link_to "Back to home page", home_index_path %><br>

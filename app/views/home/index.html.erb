@@ -6,7 +6,7 @@
     Logged in as <%= current_user.name %>.<br><br>
     <%= link_to 'View all movies', movies_path %><br>
     <%= link_to 'View profile', user_path(current_user.id) %><br>
-    <%= link_to 'View booking history', ticket_path(current_user.id) %><br>
+    <%= link_to "View My Booking History", tickets_user_path(current_user.id) %><br>
     <%= link_to 'Logout', user_logout_path %>
   <% else %>
     <%= link_to "Signup", user_signup_path %> or

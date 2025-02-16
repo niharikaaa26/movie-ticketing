@@ -7,6 +7,11 @@ class UsersController < ApplicationController
     redirect_to root_path unless current_user == @user
   end
 
+  def tickets
+    @user = User.find(params[:id])
+    @tickets = @user.tickets.includes(:show) # Fetch tickets with show details
+  end
+  
   def new
     @user = User.new
   end

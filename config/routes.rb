@@ -15,7 +15,6 @@ Rails.application.routes.draw do
   end
 
 
-
   resources :tickets
   resources :shows
   resources :movies
@@ -26,7 +25,11 @@ Rails.application.routes.draw do
     resources :movies do
       resources :shows, only: [:index]
     end    
-    resources :users
+    resources :users do
+      member do
+        get :tickets
+      end
+    end
     resources :admins
     resources :tickets
     resources :shows do
@@ -40,7 +43,11 @@ Rails.application.routes.draw do
   resources :movies do
     resources :shows, only: [:index]
   end  
-  resources :users
+  resources :users do
+    member do
+      get :tickets
+    end
+  end
   resources :admins
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
