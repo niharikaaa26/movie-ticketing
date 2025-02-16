@@ -1,62 +1,48 @@
-# app/controllers/admin/shows_controller.rb
-module Admin
-  class ShowsController < Admin::BaseController
-    before_action :set_show
-    before_action :set_movies, only: [:new, :edit]
+class Admin::ShowsController < ApplicationController
+  before_action :authenticate_admin!
 
   def index
-    @shows = Show.includes(:movie).all
-  end
-
-  def show
-    @show = Show.find_by(id: params[:id])
-    unless @show
-      redirect_to admin_shows_path, alert: "Movie not found."
-    end
+    @movie = Movie.find(params[:movie_id])
+    @shows = @movie.shows
   end
 
   def new
-    @show = Show.new
+    @movie = Movie.find(params[:movie_id])
+    @show = @movie.shows.build
   end
 
   def create
-    @show = Show.new(show_params)
+    @movie = Movie.find(params[:movie_id])
+    @show = @movie.shows.build(show_params)
     if @show.save
-      redirect_to admin_shows_path, notice: 'Show created successfully.'
+      redirect_to admin_movie_shows_path(@movie), notice: 'Show successfully created.'
     else
       render :new
     end
   end
 
   def edit
+    @show = Show.find(params[:id])
   end
 
-
-    def update
+  def update
+    @show = Show.find(params[:id])
     if @show.update(show_params)
-      redirect_to admin_shows_path, notice: 'Show updated successfully.'
+      redirect_to admin_movie_show_path(@show.movie, @show), notice: 'Show successfully updated.'
     else
       render :edit
     end
   end
 
   def destroy
+    @show = Show.find(params[:id])
     @show.destroy
-    redirect_to admin_shows_path, notice: 'Show deleted successfully.'
+    redirect_to admin_movie_shows_path(@show.movie), notice: 'Show successfully deleted.'
   end
 
   private
 
-  def set_show
-    @show = Show.find(params[:id])
-  end
-
-  def set_movies
-    @movies = Movie.all
-  end
-
   def show_params
-    params.require(:show).permit(:movie_id, :date, :time, :seats_available, :ticket_price)
+    params.require(:show).permit(:date, :time, :seats_available, :ticket_price , :confirmation_number)
   end
-end
 end
