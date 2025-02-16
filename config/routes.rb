@@ -109,6 +109,8 @@ Rails.application.routes.draw do
   # User Authentication (Signup, Login, Logout)
   get "signup", to: "users#new", as: "user_signup"
   devise_for :users, controllers: { sessions: "sessions" }
+  devise_for :admins, controllers: { sessions: "admin/sessions" }, skip: [:registrations]
+
 
   # Admin Authentication (Only login/logout, no signup)
   #devise_for :admins, skip: [:registrations]

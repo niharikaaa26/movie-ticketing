@@ -13,4 +13,10 @@ class ApplicationController < ActionController::Base
       root_path # Redirect users to home
     end
   end
+  def authenticate_admin!
+    unless current_user&.is_admin?
+      redirect_to new_admin_session_path, alert: "Access denied!"
+    end
+  end
+
 end
