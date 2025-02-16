@@ -28,9 +28,15 @@ Rails.application.routes.draw do
   resources :home, only: [:index]
 
   namespace :admin do
+    get 'dashboard', to: 'dashboard#index', as: :dashboard
+    resources :sessions, only: [:new, :create, :destroy]
+
+    # Admin can manage movies & their shows
     resources :movies do
-      resources :shows, only: [:index]
-    end    
+      resources :shows, only: [:index, :new, :create, :edit, :update, :destroy]
+    end
+
+    # Admin can manage users and view their tickets
     resources :users do
       member do
         get :tickets
@@ -41,9 +47,28 @@ Rails.application.routes.draw do
     resources :shows do
       resources :tickets, only: [:create]
     end
+
+    # Admin can manage tickets
+    resources :tickets, only: [:index, :destroy]
+
+    # Admin profile management (Admin can update their info)
+    resources :admins, only: [:index, :show, :edit, :update]
   end
-  resources :tickets, only: [:index, :destroy]
-  resources :shows do
+
+  # User Routes (Users can only view & book tickets)
+  resources :users, only: [:show, :edit, :update] do
+    member do
+      get :tickets  # View user's booked tickets
+    end
+  end
+
+  # Movies & Shows (Public users can view)
+  resources :movies, only: [:index, :show] do
+    resources :shows, only: [:index]
+  end
+
+  # Shows & Ticket Booking (Users can book tickets)
+  resources :shows, only: [:index, :show] do
     resources :tickets, only: [:create]
   end
   resources :movies do
@@ -57,14 +82,14 @@ Rails.application.routes.draw do
   resources :admins
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
-  # get "home", to: "home#index", as: "home_index"
-  # get "users/signup", to: "users#new", as: "user_signup"
-  # get "login", to: "sessions#new", as: "user_login"
-  # post "login", to: "sessions#create"
-  # # delete 'logout', to: 'sessions#destroy'
-  # get "logout", to: "sessions#destroy", as: "user_logout"
+  # Tickets (User can view their tickets)
+  resources :tickets, only: [:index, :show]
 
+  # User Authentication Routes
+  get "login", to: "sessions#new", as: "user_login"
+  post "login", to: "sessions#create"
+  get "logout", to: "sessions#destroy", as: "user_logout"
 
-  # get "up", to: "rails/health#show", as: :rails_health_check
-
+  # Home Page Route
+  get "home", to: "home#index", as: "home"
 end

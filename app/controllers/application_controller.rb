@@ -2,9 +2,9 @@ class ApplicationController < ActionController::Base
   # Only allow modern browsers supporting webp images, web push, badges, import maps, CSS nesting, and CSS :has.
   allow_browser versions: :modern
   #before_action :authenticate_admin!, except: [:index, :new, :create, :show]
-
-  #before_action :configure_permitted_parameters
   helper_method :current_user, :logged_in?
+  before_action :configure_permitted_parameters, if: :devise_controller?
+  helper_method :current_user
 
   def current_user
     if session[:user_id]
@@ -34,9 +34,9 @@ class ApplicationController < ActionController::Base
 
   protected
 
-  # def configure_permitted_parameters
-  #   devise_parameter_sanitizer.permit(:sign_up, keys: [:username, :name, :phone_number, :address, :credit_card, :email, :password, :password_confirmation])
-  #   devise_parameter_sanitizer.permit(:account_update, keys: [:email, :password, :password_confirmation, :current_password])
-  # end
+  def configure_permitted_parameters
+    devise_parameter_sanitizer.permit(:sign_up, keys: [:username, :name, :phone_number, :address, :credit_card, :email, :password, :password_confirmation])
+    devise_parameter_sanitizer.permit(:account_update, keys: [:email, :password, :password_confirmation, :current_password])
+  end
 
 end

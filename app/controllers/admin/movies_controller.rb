@@ -1,19 +1,14 @@
-module Admin
-class MoviesController < Admin::BaseController
+class Admin::MoviesController < ApplicationController
   before_action :authenticate_admin!
+  #before_action :check_admin
 
-  skip_before_action :verify_authenticity_token, only: [:destroy]
   def index
     @movies = Movie.all
   end
 
   def show
-    @movie = Movie.find_by(id: params[:id])
-    unless @movie
-      redirect_to admin_movies_path, alert: "Movie not found."
-    end
+    @movie = Movie.find(params[:id])
   end
-
 
   def new
     @movie = Movie.new
@@ -22,7 +17,7 @@ class MoviesController < Admin::BaseController
   def create
     @movie = Movie.new(movie_params)
     if @movie.save
-      redirect_to admin_movies_path, notice: "Movie created successfully."
+      redirect_to admin_movies_path, notice: 'Movie successfully created.'
     else
       render :new
     end
@@ -35,7 +30,7 @@ class MoviesController < Admin::BaseController
   def update
     @movie = Movie.find(params[:id])
     if @movie.update(movie_params)
-      redirect_to admin_movies_path, notice: "Movie updated successfully."
+      redirect_to admin_movie_path(@movie), notice: 'Movie successfully updated.'
     else
       render :edit
     end
@@ -44,21 +39,17 @@ class MoviesController < Admin::BaseController
   def destroy
     @movie = Movie.find(params[:id])
     @movie.destroy
-    respond_to do |format|
-      format.html { redirect_to admin_movies_path, notice: 'Movie was successfully deleted.' }
-      format.json { head :no_content }
-    end
+    redirect_to admin_movies_path, notice: 'Movie successfully deleted.'
   end
-
-
 
   private
-  def set_movie
-    @movie = Movie.find(params[:id])
-  end
-  def movie_params
-    params.require(:movie).permit(:title, :release_date, :rating, :duration, :genre, :language)
-  end
-end
 
+  def movie_params
+    params.require(:movie).permit(:title, :genre, :duration, :language, :rating, :release_date)
+  end
+  def check_admin
+    unless current_user.is_admin?
+      redirect_to root_path, alert: "You are not authorized to access this page."
+    end
+  end
 end

@@ -50,9 +50,14 @@
   <p>Choose your portal:</p>
 
   <ul>
-    <li><a href="<%= home_index_path %>">User Portal</a></li><br>
-
-    <li><%= link_to "Admin Portal", new_admin_session_path, class: 'admin-link' %></li>
+    <li><a href="<%= home_path %>">User Portal</a></li><br>
+    <li>
+      <% if admin_signed_in? %>
+        <%= link_to "Admin Panel", home_path, class: 'admin-link' %> <!-- Redirects to admin dashboard if logged in -->
+      <% else %>
+        <%= link_to "Admin Panel", home_path, class: 'admin-link' %> <!-- Redirects to login page if not logged in -->
+      <% end %>
+    </li>
   </ul>
 
 </body>

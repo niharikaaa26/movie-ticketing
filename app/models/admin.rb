@@ -1,6 +1,5 @@
 class Admin < ApplicationRecord
-  # Include default devise modules. Others available are:
-  # :confirmable, :lockable, :timeoutable, :trackable and :omniauthable
+  # Include default devise modules
   devise :database_authenticatable, :registerable, :recoverable, :rememberable, :validatable
   before_destroy :prevent_admin_deletion
 
@@ -9,9 +8,8 @@ class Admin < ApplicationRecord
   def prevent_admin_deletion
     throw(:abort)
   end
-  before_update :prevent_critical_update
 
-  private
+  before_update :prevent_critical_update
 
   def prevent_critical_update
     if self.username_changed?
@@ -31,5 +29,4 @@ class Admin < ApplicationRecord
     login = conditions.delete(:login)
     where(conditions.to_h).where(["username = :value OR email = :value", { value: login }]).first
   end
-
 end

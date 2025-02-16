@@ -1,11 +1,11 @@
 class Admin::SessionsController < Devise::SessionsController
-  skip_before_action :authenticate_admin!, only: [:new, :create]
+  layout "admin"
 
-  def new
-    super
+  def after_sign_in_path_for(resource)
+    admin_dashboard_path  # Redirect admin to dashboard
   end
 
-  def create
-    super
+  def after_sign_out_path_for(resource_or_scope)
+    new_admin_session_path # Redirect to admin login after logout
   end
 end
