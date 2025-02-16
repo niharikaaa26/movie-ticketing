@@ -3,8 +3,8 @@ class ApplicationController < ActionController::Base
   allow_browser versions: :modern
   #before_action :authenticate_admin!, except: [:index, :new, :create, :show]
 
-  before_action :configure_permitted_parameters, if: :devise_controller?
-  helper_method :current_user
+  #before_action :configure_permitted_parameters
+  helper_method :current_user, :logged_in?
 
   def current_user
     if session[:user_id]
@@ -12,6 +12,10 @@ class ApplicationController < ActionController::Base
     else
       @current_user = nil
     end
+  end
+
+  def logged_in?
+    !!current_user
   end
 
   def after_sign_in_path_for(resource)
@@ -24,9 +28,9 @@ class ApplicationController < ActionController::Base
 
   protected
 
-  def configure_permitted_parameters
-    devise_parameter_sanitizer.permit(:sign_up, keys: [:username, :name, :phone_number, :address, :credit_card, :email, :password, :password_confirmation])
-    devise_parameter_sanitizer.permit(:account_update, keys: [:email, :password, :password_confirmation, :current_password])
-  end
+  # def configure_permitted_parameters
+  #   devise_parameter_sanitizer.permit(:sign_up, keys: [:username, :name, :phone_number, :address, :credit_card, :email, :password, :password_confirmation])
+  #   devise_parameter_sanitizer.permit(:account_update, keys: [:email, :password, :password_confirmation, :current_password])
+  # end
 
 end
