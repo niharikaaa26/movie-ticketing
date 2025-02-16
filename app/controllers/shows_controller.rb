@@ -58,11 +58,11 @@ class ShowsController < ApplicationController
   private
     # Use callbacks to share common setup or constraints between actions.
     def set_show
-      @show = Show.find(params.expect(:id))
+      @show = Show.find(params[:id])
     end
 
     # Only allow a list of trusted parameters through.
     def show_params
-      params.expect(show: [ :movie_id, :date, :time, :seats_available, :ticket_price ])
+      params.require(:show).permit(:movie_id, :date, :time, :seats_available, :ticket_price)
     end
 end

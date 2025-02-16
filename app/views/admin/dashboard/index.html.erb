@@ -2,21 +2,164 @@
 
 <% content_for :title, "Admins" %>
 
-<h1>Welcome to Admin Dashboard</h1>
+<!-- Admin Dashboard Title -->
+<h1 class="dashboard-title">Welcome to Admin Dashboard</h1>
 
-<h2>Movie Details</h2>
-<%= link_to "Manage Movies", movies_path %>
+<!-- Movie Management Section -->
+<div class="section-header">
+  <h2>Movie Details</h2>
+  <%= link_to "Manage Movies", movies_path, class: 'btn manage-btn' %>
+</div>
 
-<h2>Show Details</h2>
-<%= link_to "Manage Shows", admin_shows_path %>
+<!-- Show Management Section -->
+<div class="section-header">
+  <h2>Show Details</h2>
+  <%= link_to 'New Show', new_show_path, class: 'btn new-show-btn' %> <!-- Button to add new show -->
+</div>
+<hr class="section-divider">
 
-<h2>User Details</h2>
-<%= link_to "Manage Users", admin_users_path %>
+<!-- Show List Table -->
+<table class="show-table">
+  <thead>
+    <tr>
+      <th>Movie Title</th>
+      <th>Show Date</th>
+      <th>Show Time</th>
+      <th>Seats Available</th>
+      <th>Ticket Price</th>
+      <th>Actions</th> <!-- Column for actions -->
+    </tr>
+  </thead>
+  <tbody>
+    <% @shows.each do |show| %>
+      <tr>
+        <td><%= show.movie.title %></td>
+        <td><%= show.date %></td>
+        <td><%= show.time %></td>
+        <td><%= show.seats_available %></td>
+        <td>$<%= show.ticket_price %></td>
+        <td class="action-buttons">
+          <%= link_to 'Edit', edit_show_path(show), class: 'btn edit-btn' %> <!-- Edit link -->
+          <%= link_to 'Delete', show_path(show), method: :delete, data: { confirm: "Are you sure?" }, class: 'btn delete-btn' %> <!-- Delete link -->
+        </td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
 
-<h2>Ticket Details</h2>
-<%= link_to "Manage Tickets", admin_tickets_path %>
+<!-- User Management Section -->
+<div class="section-header">
+  <h2>User Details</h2>
+  <%= link_to "Manage Users", admin_users_path, class: 'btn manage-btn' %>
+</div>
 
-<hr>
+<!-- Ticket Management Section -->
+<div class="section-header">
+  <h2>Ticket Details</h2>
+  <%= link_to "Manage Tickets", admin_tickets_path, class: 'btn manage-btn' %>
+</div>
+
+<hr class="section-divider">
 
 <!-- Sign Out Link -->
 <%= javascript_include_tag "application", "data-turbo-track": "reload" %>
+
+<!-- Inline CSS -->
+<style>
+  /* General Style for the Dashboard */
+  .dashboard-title {
+    font-size: 2em;
+    color: #2c3e50;
+    text-align: center;
+    margin-bottom: 30px;
+  }
+
+  .section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+  }
+
+  .section-header h2 {
+    color: #34495e;
+    font-size: 1.5em;
+  }
+
+  .section-divider {
+    border: 1px solid #ecf0f1;
+    margin: 20px 0;
+  }
+
+  /* Buttons */
+  .btn {
+    text-decoration: none;
+    padding: 10px 20px;
+    font-size: 1em;
+    font-weight: bold;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    text-align: center;
+  }
+
+  .manage-btn {
+    background-color: #3498db;
+    color: white;
+  }
+
+  .new-show-btn {
+    background-color: #27ae60;
+    color: white;
+  }
+
+  .edit-btn {
+    background-color: #f39c12;
+    color: white;
+    padding: 8px 16px;
+  }
+
+  .delete-btn {
+    background-color: #e74c3c;
+    color: white;
+    padding: 8px 16px;
+  }
+
+  .btn:hover {
+    opacity: 0.8;
+  }
+
+  /* Table Styling */
+  .show-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  }
+
+  .show-table th,
+  .show-table td {
+    padding: 12px;
+    text-align: left;
+  }
+
+  .show-table th {
+    background-color: #34495e;
+    color: white;
+  }
+
+  .show-table tr:nth-child(even) {
+    background-color: #f9f9f9;
+  }
+
+  .show-table tr:hover {
+    background-color: #ecf0f1;
+  }
+
+  /* Action buttons (Edit/Delete) */
+  .action-buttons a {
+    margin-right: 10px;
+    padding: 5px 12px;
+  }
+</style>
+

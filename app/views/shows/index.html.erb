@@ -58,17 +58,18 @@
       color: #e74c3c;
       font-weight: bold;
     }
-    .purchase-btn, .unavailable-btn {
+    .btn {
       padding: 8px 15px;
       font-size: 1.1em;
       border-radius: 5px;
       text-align: center;
       cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
     }
     .purchase-btn {
       background-color: #2980b9;
       color: white;
-      border: none;
     }
     .purchase-btn:hover {
       background-color: #27ae60;
@@ -76,10 +77,23 @@
     .unavailable-btn {
       background-color: #e74c3c;
       color: white;
-      border: none;
     }
     .unavailable-btn:hover {
       background-color: #c0392b;
+    }
+    .edit-btn {
+      background-color: #f39c12;
+      color: white;
+    }
+    .edit-btn:hover {
+      background-color: #e67e22;
+    }
+    .delete-btn {
+      background-color: #c0392b;
+      color: white;
+    }
+    .delete-btn:hover {
+      background-color: #a93226;
     }
     .back-links {
       display: flex;
@@ -96,23 +110,10 @@
       text-decoration: underline;
     }
     td {
-  font-size: 1.1em;
-  text-align: center;
-  vertical-align: middle;
-}
-
-td form {
-
-  align-items: center;
-  gap: 10px;
-}
-
-td form input[type="number"] {
-  width: 60px;
-  padding: 5px;
-  text-align: center;
-}
-
+      font-size: 1.1em;
+      text-align: center;
+      vertical-align: middle;
+    }
   </style>
 </head>
 <body>
@@ -123,7 +124,11 @@ td form input[type="number"] {
 
     <div id="shows">
       <h2>Available Shows For <%= @movie.title %></h2>
-      
+
+      <% if current_user&.username == "Admin" %>
+        <%= link_to "New Show", new_movie_show_path(@movie), class: "btn edit-btn" %>
+      <% end %>
+
       <table>
         <thead>
           <tr>
@@ -131,7 +136,11 @@ td form input[type="number"] {
             <th>Time</th>
             <th>Seats Available</th>
             <th>Ticket Price</th>
-            <th>Ticket Availability</th>
+            <% if current_user&.username == "Admin" %>
+              <th>Actions</th>
+            <% else %>
+              <th>Ticket Availability</th>
+            <% end %>
           </tr>
         </thead>
         <tbody>
@@ -141,13 +150,22 @@ td form input[type="number"] {
               <td><%= show.time %></td>
               <td><%= show.seats_available %></td>
               <td>$<%= show.ticket_price %></td>
-                    <td>
-                <% if show.movie.released? && show.available? %>
-                  <%= link_to "Purchase Ticket", show_path(show), class: "purchase-btn" %>
-                <% else %>
-                  <p class="unavailable-btn">Tickets unavailable</p>
-                <% end %>
-              </td>
+
+              <% if current_user&.username == "Admin" %>
+                <td>
+                  <%= link_to "Edit", edit_movie_show_path(@movie, show), class: "btn edit-btn" %>
+                  <%= link_to "Delete", movie_show_path(@movie, show), method: :delete, data: { confirm: "Are you sure?" }, class: "btn delete-btn" %>
+                </td>
+              <% else %>
+                <td>
+                  <% if show.movie.released? && show.available? %>
+                    <%= link_to "Purchase Ticket", show_path(show), class: "btn purchase-btn" %>
+                  <% else %>
+                    <p class="unavailable-btn">Tickets unavailable</p>
+                  <% end %>
+                </td>
+              <% end %>
+
             </tr>
           <% end %>
         </tbody>
@@ -155,8 +173,7 @@ td form input[type="number"] {
     </div>
 
     <div class="back-links">
-      <%# <%= link_to "New Show", new_show_path %>
-      <%= link_to "Back to Home", home_index_path %>
+      <%= link_to "Back to Home", (current_user&.username == "Admin" ? admin_dashboard_path : home_index_path), class: "back-link" %>
     </div>
   </div>
 

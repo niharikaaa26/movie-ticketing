@@ -63,9 +63,10 @@ Rails.application.routes.draw do
   end
 
   # Movies & Shows (Public users can view)
-  resources :movies, only: [:index, :show] do
-    resources :shows, only: [:index]
+  resources :movies do
+    resources :shows
   end
+  resources :shows
 
   # Shows & Ticket Booking (Users can book tickets)
   resources :shows, only: [:index, :show] do
