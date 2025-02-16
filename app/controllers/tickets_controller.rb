@@ -1,5 +1,6 @@
 class TicketsController < ApplicationController
   before_action :authenticate_user!, only: [:create, :index, :show]
+  before_action :set_ticket, only: [:destroy]
 
   def index
     @tickets = current_user.tickets
@@ -36,6 +37,27 @@ class TicketsController < ApplicationController
     else
       redirect_to show_path(@show), alert: "Tickets are not available."
     end
+  end
+
+  def destroy
+    show = @ticket.show
+
+    if @ticket.destroy
+      # Update available seats in the show
+      show.update(seats_available: show.seats_available + 1)
+
+      flash[:notice] = "Ticket canceled successfully."
+    else
+      flash[:alert] = "Failed to cancel ticket."
+    end
+
+    redirect_to tickets_user_path(current_user)
+  end
+
+  private
+
+  def set_ticket
+    @ticket = Ticket.find(params[:id])
   end
 
 

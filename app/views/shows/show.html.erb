@@ -3,15 +3,13 @@
 <%= render @show %>
 
 <div>
-<% if @show.movie.released? && @show.available? %>
-  <%= button_to "Buy Ticket", show_tickets_path(@show), method: :post %>
-<% else %>
-  <p>Tickets are not available for this show.</p>
-<% end %>
 
   <%# <%= link_to "Edit this show", edit_show_path(@show) %> 
   <%# <%= link_to "Back to shows", shows_path %>
+  
   <%= link_to "Back to Home", home_index_path %>
 
   <%# <%= button_to "Destroy this show", @show, method: :delete %> 
 </div>
+
+

@@ -61,6 +61,21 @@
     .back-links a:hover {
       text-decoration: underline;
     }
+    .delete-btn {
+  background-color: #e74c3c;
+  color: white;
+  font-size: 0.8em;
+  padding: 5px 12px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.delete-btn:hover {
+  background-color: #c0392b;
+}
+
   </style>
 </head>
 <body>
@@ -74,7 +89,10 @@
           <% @tickets.each do |ticket| %>
             <li>
               🎟 Ticket for <strong><%= ticket.show.movie.title %></strong> 
-              on <%= ticket.show.date %> at <%= ticket.show.time %> 
+              on <%= ticket.show.date %> at <%= ticket.show.time %>
+              <%= button_to "Cancel Ticket", ticket_path(ticket), method: :delete, 
+                    data: { confirm: "Are you sure you want to cancel this ticket?" },
+                    class: "delete-btn" %> 
             </li>
           <% end %>
         </ul>
