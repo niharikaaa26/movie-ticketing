@@ -1,7 +1,9 @@
 # Movie Ticketing System Documentation
 
 ## Team Members:
-[Your Team Names]
+1.Sharmeen 
+2.Udita
+3.Niharika Maruvanahalli Suresh (nmaruva@ncsu.edu)
 
 ## Hosted Site:  
 Movie Ticketing System - [Link to your hosted website]
