@@ -162,6 +162,7 @@
 <!-- Ticket Management Section -->
 <div class="section-header">
   <h2>Ticket Details</h2>
+    <%= link_to 'New Ticket', new_ticket_path, class: 'btn new-show-btn' %> <!-- Button to add new user -->
 </div>
 
 <table class = "show-table" style="width: 100%; border-collapse: collapse;">
@@ -170,6 +171,7 @@
       <th>Ticket ID</th>
       <th>User</th>
       <th>Show Date</th>
+    <th>Movie Title</th>
       <th>Show Time</th>
       <th>Confirmation Number</th>
       <th>Status</th>
@@ -180,11 +182,12 @@
     <% @tickets.each do |ticket| %>
       <tr>
         <td><%= ticket.id %></td>
-        <td><%= ticket.user ? ticket.user.username : 'N/A' %></td> <!-- Display user username -->
-        <td><%= ticket.show ? ticket.show.date : 'N/A' %></td> <!-- Display show date -->
-        <td><%= ticket.show ? ticket.show.time : 'N/A' %></td> <!-- Display show time -->
-        <td><%= ticket.confirmation_number %></td> <!-- Display confirmation number -->
-        <td><%= ticket.status %></td> <!-- Display ticket status -->
+        <td><%= ticket.user ? ticket.user.username : 'N/A' %></td> 
+        <td><%= ticket.show ? ticket.show.date : 'N/A' %></td> 
+        <td><%= ticket.show && ticket.show.movie ? ticket.show.movie.title : 'N/A' %></td> 
+        <td><%= ticket.show ? ticket.show.time : 'N/A' %></td> 
+        <td><%= ticket.confirmation_number %></td> 
+        <td><%= ticket.status %></td> 
         <td>
           <%= link_to 'Edit', edit_ticket_path(ticket), class: 'btn edit-btn' %> 
           <%= link_to 'Delete', ticket_path(ticket), method: :delete, data: { confirm: "Are you sure?" }, class: 'btn delete-btn' %> <!-- Delete ticket link -->
