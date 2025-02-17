@@ -8,8 +8,8 @@
 3.Niharika Maruvanahalli Suresh (nmaruva@ncsu.edu)
 
 ## Hosted Site:  
-Movie Ticketing System - [Link to your hosted website]
-
+Movie Ticketing System - [[Link to your hosted website]
+](http://152.7.177.50:8080/)
 ---
 
 ### Introduction
