@@ -1,9 +1,9 @@
 # Movie Ticketing System Documentation
 
 ## Team Members:
-1.Sharmeen 
+1.Sharmeen Momin (smomin@ncsu.edu)
 
-2.Udita
+2.Udita Raychaudhury (uraycha@ncsu.edu)
 
 3.Niharika Maruvanahalli Suresh (nmaruva@ncsu.edu)
 
@@ -24,10 +24,10 @@ The Movie Ticketing System is a web application that simplifies the process of b
 
 ### **User Roles**
 - **Admin:** The admin has full control over the system and can perform CRUD operations on movies, shows, users, and tickets.
-- 
-email id: admin@example.com\
-
-password: SecurePass123
+- Admin login details:
+  
+        email id: admin@example.com
+        password: SecurePass123
 
 - **User:** Users can browse available movies, view their booking history, and purchase tickets for available shows.
 
