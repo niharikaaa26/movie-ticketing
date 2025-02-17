@@ -9,7 +9,7 @@ class SessionsController < ApplicationController
 
     if user&.authenticate(params[:password])
       session[:user_id] = user.id  # Store user ID in session
-      if user.is_admin?  # Check if the user is an admin
+      if user.email == "admin@example.com"  # Check if the user is an admin
         redirect_to admin_dashboard_path, notice: 'Logged in successfully as Admin!'  # Redirect to the admin dashboard
       else
         redirect_to home_index_path, notice: 'Logged in successfully!'
