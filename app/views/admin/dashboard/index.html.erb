@@ -159,7 +159,9 @@
         <td class="action-buttons">
           <span class="inline-buttons">
             <%= link_to 'Edit', edit_user_path(user), class: 'btn edit-btn' %> <!-- Edit link -->
-            <%= button_to "Delete", user, method: :delete, data: { confirm: "Are you sure?" }, class: "btn delete-btn" %>
+            <% if user.email != "admin@example.com" %>
+              <%= button_to "Delete", user, method: :delete, data: { confirm: "Are you sure?" }, class: "btn delete-btn" %>
+            <% end %>
           </span>
         </td>
       </tr>
