@@ -73,10 +73,18 @@
     </div>
 
     <div class="user-links">
-      <%= link_to "View My Tickets", tickets_user_path(@user) %>
-      <%= link_to "Edit Details", edit_user_path(@user) %> 
-      <%= link_to "Back to Home Page", home_index_path %>
-      <%= button_to "Destroy User", @user, method: :delete, class: "button-delete" %>
+      <% if current_user&.username != "Admin" %>
+        <%= link_to "View My Tickets", tickets_user_path(@user) %>
+      <% end %>
+      <%= link_to "Edit Details", edit_user_path(@user) %>
+      <% if current_user&.username == "Admin" %>
+        <%= link_to "Back to Admin Dashboard", admin_dashboard_path %>
+      <% else %>
+        <%= link_to "Back to Home Page", home_index_path %>
+      <% end %>
+      <% if current_user&.username != "Admin" %>
+        <%= button_to "Destroy User", @user, method: :delete, class: "button-delete" %>
+      <% end %>
     </div>
   </div>
 

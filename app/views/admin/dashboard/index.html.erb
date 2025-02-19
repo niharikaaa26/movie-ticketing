@@ -65,6 +65,11 @@
     .auth-links a:hover {
       text-decoration: underline;
     }
+    .inline-buttons {
+        display: flex;
+        gap: 10px; /* Adjust spacing between buttons */
+        align-items: center;
+    }
   </style>
     <header>
       <h1>Movie Ticketing System</h1>
@@ -76,6 +81,8 @@
         <div class="user-info">
           Logged in as <%= current_user.name %>
         </div>
+
+        <br>
         <%= link_to 'View Profile', user_path(current_user.id) %>
         <%= link_to 'Logout', user_logout_path %>
       <% end %>
@@ -87,13 +94,14 @@
   <h2>Movie Details</h2>
   <%= link_to "Manage Movies", movies_path, class: 'btn manage-btn' %>
 </div>
+<hr class="section-divider">
 
 <!-- Show Management Section -->
 <div class="section-header">
   <h2>Show Details</h2>
-  <%= link_to 'New Show', new_show_path, class: 'btn new-show-btn' %> <!-- Button to add new show -->
+  <%= link_to 'Add New Show', new_show_path, class: 'btn new-show-btn' %> <!-- Button to add new show -->
 </div>
-<hr class="section-divider">
+
 
 <!-- Show List Table -->
 <table class="show-table">
@@ -116,18 +124,22 @@
         <td><%= show.seats_available %></td>
         <td>$<%= show.ticket_price %></td>
         <td class="action-buttons">
-          <%= link_to 'Edit', edit_show_path(show), class: 'btn edit-btn' %> <!-- Edit link -->
-          <%= link_to 'Delete', show_path(show), method: :delete, data: { confirm: "Are you sure?" }, class: 'btn delete-btn' %> <!-- Delete link -->
+          <span class="inline-buttons">
+            <%= link_to 'Edit', edit_show_path(show), class: 'btn edit-btn' %> <!-- Edit link -->
+            <%#= link_to 'Delete', show_path(show), method: :delete, data: { confirm: "Are you sure?" }, class: 'btn delete-btn' %> <!-- Delete link -->
+            <%= button_to "Delete", show_path(show), method: :delete, data: { confirm: "Are you sure?" }, class: "btn delete-btn " %>
+          </span>
         </td>
       </tr>
     <% end %>
   </tbody>
 </table>
+<hr class="section-divider">
 
 <!-- User Management Section -->
 <div class="section-header">
   <h2>User Details</h2>
-  <%= link_to 'New User', new_user_path, class: 'btn new-show-btn' %> <!-- Button to add new user -->
+  <%= link_to 'New User', signup_path, class: 'btn new-show-btn' %>
 </div>
 
 <!-- User List Table -->
@@ -145,8 +157,10 @@
         <td><%= user.username %></td>
         <td><%= user.email %></td>
         <td class="action-buttons">
-          <%= link_to 'Edit', edit_user_path(user), class: 'btn edit-btn' %> <!-- Edit link -->
-          <%= link_to 'Delete', user_path(user), method: :delete, data: { confirm: "Are you sure?" }, class: 'btn delete-btn' %> <!-- Delete link -->
+          <span class="inline-buttons">
+            <%= link_to 'Edit', edit_user_path(user), class: 'btn edit-btn' %> <!-- Edit link -->
+            <%= button_to "Delete", user, method: :delete, data: { confirm: "Are you sure?" }, class: "btn delete-btn" %>
+          </span>
         </td>
       </tr>
     <% end %>
@@ -297,7 +311,7 @@
   /* Action buttons (Edit/Delete) */
   .action-buttons a {
     margin-right: 10px;
-    padding: 5px 12px;
+    padding: 5px 15px;
   }
   .search-input {
   padding: 8px;
@@ -320,5 +334,6 @@
 .search-btn:hover {
   background-color: #2980b9;
 }
+
 </style>
 

@@ -49,9 +49,13 @@ class ShowsController < ApplicationController
   def destroy
     @show.destroy!
 
-    respond_to do |format|
-      format.html { redirect_to shows_path, status: :see_other, notice: "Show was successfully destroyed." }
-      format.json { head :no_content }
+    if current_user.username == "Admin"
+      redirect_to admin_dashboard_path, notice: "Show was successfully destroyed."
+    else
+      respond_to do |format|
+        format.html { redirect_to shows_path, status: :see_other, notice: "Show was successfully destroyed." }
+        format.json { head :no_content }
+      end
     end
   end
 

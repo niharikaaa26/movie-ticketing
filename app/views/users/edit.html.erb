@@ -129,28 +129,46 @@
 
         <div>
           <%= form.label :username, style: "display: block" %>
-          <%= form.text_field :username %>
+          <% if @user.username == "Admin" %> <!-- admin is not allowed to change username -->
+            <%= form.text_field :username, readonly: true %>
+          <% else %>
+            <%= form.text_field :username %> <!-- User is allowed to change username -->
+          <% end %>
         </div>
 
         <div>
-          <%= form.label :name, style: "display: block" %>
+          <%= form.label :name, style: "display: block" %> <!-- admin and user allowed to change name -->
           <%= form.text_field :name %>
         </div>
 
-        <div>
-          <%= form.label :email, style: "display: block" %>
-          <%= form.text_field :email %>
-        </div>
+          <div>
+            <%= form.label :email, style: "display: block" %>
+            <% if @user.username == "Admin" %> <!-- admin is not allowed to change password -->
+              <%= form.text_field :email, readonly: true %>
+            <% else %>
+              <%= form.text_field :email %>
+            <% end %>
 
-        <div>
-          <%= form.label :password, style: "display: block" %>
-          <%= form.password_field :password %>
-        </div>
+          </div>
 
-        <div>
-          <%= form.label :password_confirmation,style: "display: block" %>
-          <%= form.password_field :password_confirmation %>
-        </div>
+          <div>
+            <%= form.label :password, style: "display: block" %>
+            <% if @user.username == "Admin" %> <!-- admin is not allowed to change password -->
+              <%= form.password_field :password, value: "SecurePass123", readonly: true %>
+            <% else %>
+              <%= form.password_field :password %>
+            <% end %>
+          </div>
+
+          <div>
+            <%= form.label :password_confirmation,style: "display: block" %>
+            <% if @user.username == "Admin" %> <!-- admin is not allowed to change password -->
+              <%= form.password_field :password_confirmation, value: "SecurePass123", readonly: true %>
+            <% else %>
+              <%= form.password_field :password_confirmation %>
+            <% end %>
+          </div>
+
 
         <div>
           <%= form.label :phone_number, style: "display: block" %>
@@ -172,8 +190,8 @@
         </div>
       <% end %>
       <div class="auth-links">
-        <%= link_to "Show Profile", @user %> |
-        <%= link_to "Back to Home", home_index_path %>
+        <%= link_to "Back to Profile", @user %> |
+        <%= link_to "Back to Home",(current_user&.username == "Admin" ? admin_dashboard_path : home_index_path) %>
         <%# <%= link_to "Back to users", users_path %> 
       </div>
     </div>
