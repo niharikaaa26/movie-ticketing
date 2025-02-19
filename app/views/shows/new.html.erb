@@ -7,5 +7,9 @@
 <br>
 
 <div>
-  <%= link_to "Back to shows", shows_path %>
+  <% if current_user&.username == "Admin" %>
+    <%= link_to "Back to Admin Dashboard", admin_dashboard_path %>
+  <% else %>
+    <%= link_to "Back to shows", shows_path %>
+  <% end %>
 </div>

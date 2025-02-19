@@ -41,6 +41,10 @@ class TicketsController < ApplicationController
     end
   end
 
+  def edit
+    @ticket = Ticket.find(params[:id])
+  end
+
   def destroy
     show = @ticket.show
 
@@ -53,7 +57,11 @@ class TicketsController < ApplicationController
       flash[:alert] = "Failed to cancel ticket."
     end
 
-    redirect_to tickets_user_path(current_user)
+    if current_user.username == "Admin"
+      redirect_to admin_dashboard_path
+    else
+        redirect_to tickets_user_path(current_user)
+    end
   end
 
   private

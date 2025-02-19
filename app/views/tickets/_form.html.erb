@@ -13,17 +13,33 @@
 
   <div>
     <%= form.label :user_id, style: "display: block" %>
-    <%= form.text_field :user_id %>
+    <%#= form.text_field :user_id %>
+<!--    <div>-->
+      <%#= form.label :movie_id, "Select Movie", style: "display: block" %>
+      <%= form.collection_select(:username, User.all, :id, :email, prompt: "Choose a User") %>
+
+<!--    </div>-->
+  </div>
+
+<!--  <div>-->
+    <%#= form.label :show_id, style: "display: block" %>
+    <%#= form.text_field :show_id %>
+<!--  </div>-->
+  <div>
+    <%= form.label :show_id, "Select Show", style: "display: block" %>
+    <%= form.collection_select(:show_id, Show.all, :date, :movie_id, prompt: "Choose a Show") %>
+
   </div>
 
   <div>
-    <%= form.label :show_id, style: "display: block" %>
-    <%= form.text_field :show_id %>
+    <%= form.label :movie_id, "Select Movie", style: "display: block" %>
+    <%= form.collection_select(:movie_id, Movie.all, :id, :title, prompt: "Choose a Movie") %>
+
   </div>
 
   <div>
     <%= form.label :confirmation_number, style: "display: block" %>
-    <%= form.text_field :confirmation_number %>
+    <%= form.text_field :confirmation_number, value: SecureRandom.hex(10), readonly: true %>
   </div>
 
   <div>

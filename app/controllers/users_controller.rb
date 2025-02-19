@@ -22,13 +22,23 @@ class UsersController < ApplicationController
   def create
     @user = User.new(user_params)
 
-    # @user = User.new(user_params)
-    if @user.save
-      session[:user_id] = @user.id
-      redirect_to home_index_path, notice: "Account created successfully!"
+    # if user is signing up, create new session and auto-login and redirect to user home page
+    # else if admin is creating new user, continue with the admin session, redirect to admin dashboard
+    if current_user.username != "Admin"
+      if @user.save
+        session[:user_id] = @user.id
+        redirect_to home_index_path, notice: "Account created successfully!"
+      else
+        flash[:alert] = @user.errors.full_messages.join(", ")
+        render :new
+      end
     else
-      flash[:alert] = @user.errors.full_messages.join(", ")
-      render :new
+      if @user.save
+        redirect_to admin_dashboard_path, notice: "User created successfully!"
+      else
+        flash[:alert] = @user.errors.full_messages.join(", ")
+        render :new
+      end
     end
 
     # respond_to do |format|
@@ -44,7 +54,11 @@ class UsersController < ApplicationController
 
   def update
     if @user.update(user_params)
-      redirect_to @user, notice: "Profile was successfully updated."
+      if current_user.username == "Admin"
+        redirect_to admin_dashboard_path, notice: "User profile was successfully updated."
+      else
+        redirect_to @user, notice: "Profile was successfully updated."
+      end
     else
       render :edit
     end
@@ -53,7 +67,11 @@ class UsersController < ApplicationController
   # DELETE /users/1 or /users/1.json
   def destroy
     @user.destroy!
-    redirect_to home_index_path , status: :see_other, notice: "User was successfully destroyed."
+    if current_user.username == "Admin"
+      redirect_to admin_dashboard_path , status: :see_other, notice: "User was successfully destroyed."
+    else
+      redirect_to home_index_path , status: :see_other, notice: "User was successfully destroyed."
+    end
   end
 
   private

@@ -126,7 +126,7 @@
       <h2>Available Shows For <%= @movie.title %></h2>
 
       <% if current_user&.username == "Admin" %>
-        <%= link_to "New Show", new_movie_show_path(@movie), class: "btn edit-btn" %>
+        <%= link_to "Add New Show", new_movie_show_path(@movie), class: "btn edit-btn" %>
       <% end %>
 
       <table>

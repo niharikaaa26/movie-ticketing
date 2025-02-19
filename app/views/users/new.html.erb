@@ -99,9 +99,11 @@
 
       <%= render "form", user: @user %>
 
-      <div class="auth-links">
-        <%= link_to "Login Instead", home_index_path %>
-      </div>
+      <% if current_user&.username != "Admin" %>
+        <div class="auth-links">
+          <%= link_to "Login Instead", home_index_path %>
+        </div>
+      <% end %>
     </div>
   </div>
 
