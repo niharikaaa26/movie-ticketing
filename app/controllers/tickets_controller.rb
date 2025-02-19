@@ -14,6 +14,16 @@ class TicketsController < ApplicationController
     @ticket = Ticket.new
   end
 
+  def update
+    @ticket = Ticket.find(params[:id])
+    if @ticket.update(ticket_params)
+      redirect_to @ticket, notice: "Ticket successfully updated."
+    else
+      render :edit, alert: "Failed to update ticket."
+    end
+  end
+
+
   def create
     @show = Show.find(params[:show_id])
     quantity = params[:quantity].to_i
