@@ -24,7 +24,7 @@ class UsersController < ApplicationController
 
     # if user is signing up, create new session and auto-login and redirect to user home page
     # else if admin is creating new user, continue with the admin session, redirect to admin dashboard
-    if current_user.username != "Admin"
+    if current_user&.username != "Admin"
       if @user.save
         session[:user_id] = @user.id
         redirect_to home_index_path, notice: "Account created successfully!"
