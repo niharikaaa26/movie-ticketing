@@ -109,10 +109,13 @@
           <% @tickets.each do |ticket| %>
             <li>
               🎟 Ticket for <strong><%= ticket.show.movie.title %></strong> 
-              on <%= ticket.show.date %> at <%= ticket.show.time %>
-              <%= button_to "Cancel Ticket", ticket_path(ticket), method: :delete, 
+              on <%= ticket.show.date %> at <%= ticket.show.time %><br>
+              Status: <%= ticket.status %>
+              <% if ticket.status != "Cancelled" %>
+              <%= button_to "Cancel Ticket", cancel_ticket_path(ticket), method: :get,
                     data: { confirm: "Are you sure you want to cancel this ticket?" },
-                    class: "delete-btn" %> 
+                    class: "delete-btn" %>
+              <% end %>
                     
             </li>
           <% end %>

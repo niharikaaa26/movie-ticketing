@@ -18,6 +18,9 @@ class ShowsController < ApplicationController
 
   # GET /shows/1/edit
   def edit
+    if current_user.username != "Admin"
+      redirect_to show_path, notice: 'Access denied!'
+    end
   end
 
   # POST /shows or /shows.json

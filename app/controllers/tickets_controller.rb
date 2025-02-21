@@ -74,6 +74,14 @@ class TicketsController < ApplicationController
     end
   end
 
+  def cancel
+    @ticket = Ticket.find(params[:id])
+    @ticket.update(status: 'Cancelled')
+    show = @ticket.show
+    show.update(seats_available: show.seats_available + 1)
+    redirect_to tickets_user_path(current_user), notice: 'Ticket successfully cancelled.'
+  end
+
   private
 
   def set_ticket
@@ -81,11 +89,7 @@ class TicketsController < ApplicationController
   end
 
 
-  def cancel
-    @ticket = Ticket.find(params[:id])
-    @ticket.update(status: 'Cancelled')
-    redirect_to @ticket, notice: 'Ticket successfully cancelled.'
-  end
+
 
   private
 
