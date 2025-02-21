@@ -89,11 +89,80 @@
     </div>
   </div>
 
+<!-- Search Bar Section -->
+<div class="search-container" style="margin-bottom: 20px;">
+  <%= form_tag(admin_dashboard_path, method: :get, class: 'search-form') do %>
+    <%= text_field_tag :search, params[:search], placeholder: "Search by Movie Title", class: 'search-input' %>
+    <%= submit_tag 'Search', class: 'btn search-btn' %>
+  <% end %>
+</div>
+
+<% if params[:search].present? %>
+  <h2>Search Results for "<%= params[:search] %>"</h2>
+  <table class="show-table">
+    <thead>
+      <tr>
+        <th>Ticket ID</th>
+        <th>User</th>
+        <th>Show Date</th>
+        <th>Movie Title</th>
+        <th>Show Time</th>
+        <th>Confirmation Number</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @tickets.each do |ticket| %>
+        <tr>
+          <td><%= ticket.id %></td>
+          <td><%= ticket.user ? ticket.user.username : 'N/A' %></td> 
+          <td><%= ticket.show ? ticket.show.date : 'N/A' %></td> 
+          <td><%= ticket.show && ticket.show.movie ? ticket.show.movie.title : 'N/A' %></td> 
+          <td><%= ticket.show ? ticket.show.time : 'N/A' %></td> 
+          <td><%= ticket.confirmation_number %></td> 
+          <td><%= ticket.status %></td> 
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+  <hr class="section-divider">
+<% end %>
+
+
 <!-- Movie Management Section -->
 <div class="section-header">
-  <h2>Movie Details</h2>
-  <%= link_to "Manage Movies", movies_path, class: 'btn manage-btn' %>
+  <h2>New Movie</h2>
+        <%= link_to "New Movie", new_movie_path, class: 'btn new-show-btn'  %>
 </div>
+   <table class="show-table">
+      <thead>
+        <tr>
+          <th>Title</th>
+          <th>Genre</th>
+          <th>Duration</th>
+          <th>Language</th>
+          <th>Rating</th>
+          <th>Release Date</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @movies.each do |movie| %>
+          <tr>
+            <td><%= movie.title %></td>
+            <td><%= movie.genre %></td>
+            <td><%= movie.duration %> hrs</td>
+            <td><%= movie.language %></td>
+            <td><%= movie.rating %></td>
+            <td><%= movie.release_date %></td>
+              <td>
+                <%= link_to "Edit", edit_movie_path(movie), class: "btn edit-btn" %>
+                <%= link_to "Delete", movie_path(movie), method: :delete, data: { confirm: "Are you sure?" }, class: "btn delete-btn" %>
+              </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
 <hr class="section-divider">
 
 <!-- Show Management Section -->
@@ -127,7 +196,7 @@
           <span class="inline-buttons">
             <%= link_to 'Edit', edit_show_path(show), class: 'btn edit-btn' %> <!-- Edit link -->
             <%#= link_to 'Delete', show_path(show), method: :delete, data: { confirm: "Are you sure?" }, class: 'btn delete-btn' %> <!-- Delete link -->
-            <%= button_to "Delete", show_path(show), method: :delete, data: { confirm: "Are you sure?" }, class: "btn delete-btn " %>
+            <%= button_to "Delete", show_path(show), method: :delete, data: { confirm: "Are you sure?" }, class: "btn delete-btn" %>
           </span>
         </td>
       </tr>
@@ -168,6 +237,8 @@
     <% end %>
   </tbody>
 </table>
+<hr class="section-divider">
+
 
 
 <!-- Ticket Management Section -->
@@ -175,20 +246,15 @@
   <h2>Ticket Details</h2>
     <%= link_to 'New Ticket', new_ticket_path, class: 'btn new-show-btn' %> <!-- Button to add new user -->
 </div>
-<div class="search-container" style="margin-bottom: 20px;">
-  <%= form_tag(admin_dashboard_path, method: :get, class: 'search-form') do %>
-    <%= text_field_tag :search, params[:search], placeholder: "Search by Movie Title", class: 'search-input' %>
-    <%= submit_tag 'Search', class: 'btn search-btn' %>
-  <% end %>
-</div>
 
-<table class = "show-table" style="width: 100%; border-collapse: collapse;">
+
+<table class="show-table">
   <thead>
     <tr>
       <th>Ticket ID</th>
       <th>User</th>
       <th>Show Date</th>
-    <th>Movie Title</th>
+      <th>Movie Title</th>
       <th>Show Time</th>
       <th>Confirmation Number</th>
       <th>Status</th>
@@ -196,7 +262,7 @@
     </tr>
   </thead>
   <tbody>
-    <% @tickets.each do |ticket| %>
+    <% Ticket.all.each do |ticket| %>
       <tr>
         <td><%= ticket.id %></td>
         <td><%= ticket.user ? ticket.user.username : 'N/A' %></td> 
@@ -207,13 +273,14 @@
         <td><%= ticket.status %></td> 
         <td>
           <%= link_to 'Edit', edit_ticket_path(ticket), class: 'btn edit-btn' %> 
-          <%= link_to 'Delete', ticket_path(ticket), method: :delete, data: { confirm: "Are you sure?" }, class: 'btn delete-btn' %> <!-- Delete ticket link -->
+          <%= link_to 'Delete', ticket_path(ticket), method: :delete, data: { confirm: "Are you sure?" }, class: "btn delete-btn" %> 
         </td>
       </tr>
     <% end %>
   </tbody>
 </table>
 <hr class="section-divider">
+
 
 <!-- Sign Out Link -->
 <%= javascript_include_tag "application", "data-turbo-track": "reload" %>
@@ -315,6 +382,13 @@
     margin-right: 10px;
     padding: 5px 15px;
   }
+  .search-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
   .search-input {
   padding: 8px;
   font-size: 1em;
