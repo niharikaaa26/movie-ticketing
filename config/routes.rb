@@ -21,7 +21,12 @@ Rails.application.routes.draw do
   end
 
 
-  resources :tickets
+  resources :tickets do
+    member do
+      patch :cancel
+    end
+  end
+
   resources :shows
   resources :movies
   resources :admins, only: [:index, :show, :edit, :update]
