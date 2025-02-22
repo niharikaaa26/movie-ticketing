@@ -1,8 +1,7 @@
-<%= form_with(model: ticket) do |form| %>
+<%= form_with(model: ticket, local: true) do |form| %>
   <% if ticket.errors.any? %>
     <div style="color: red">
       <h2><%= pluralize(ticket.errors.count, "error") %> prohibited this ticket from being saved:</h2>
-
       <ul>
         <% ticket.errors.each do |error| %>
           <li><%= error.full_message %></li>
@@ -11,43 +10,50 @@
     </div>
   <% end %>
 
+  <!-- User Selection -->
   <div>
-    <%= form.label :user_id, style: "display: block" %>
-    <%#= form.text_field :user_id %>
-<!--    <div>-->
-      <%#= form.label :movie_id, "Select Movie", style: "display: block" %>
-      <%= form.collection_select(:username, User.all, :id, :email, prompt: "Choose a User") %>
-
-<!--    </div>-->
+    <%= form.label :user_id, "Select User", style: "display: block" %>
+    <%= form.collection_select(:user_id, User.all, :id, :email, prompt: "Choose a User") %>
   </div>
 
-<!--  <div>-->
-    <%#= form.label :show_id, style: "display: block" %>
-    <%#= form.text_field :show_id %>
-<!--  </div>-->
+  <!-- Show Selection -->
   <div>
     <%= form.label :show_id, "Select Show", style: "display: block" %>
-    <%= form.collection_select(:show_id, Show.all, :date, :movie_id, prompt: "Choose a Show") %>
-
+    <%= form.collection_select(
+          :show_id,
+          Show.includes(:movie).where("date >= ? OR (date = ? AND time >= ?)", Date.today, Date.today, Time.now),
+          :id,
+          lambda { |show| "#{show.movie.title} - #{show.date.strftime('%Y-%m-%d')} , #{show.time.strftime('%I:%M %p')}" },
+          prompt: "Choose a Show"
+        ) %>
   </div>
 
+  <!-- Movie Selection -->
   <div>
     <%= form.label :movie_id, "Select Movie", style: "display: block" %>
     <%= form.collection_select(:movie_id, Movie.all, :id, :title, prompt: "Choose a Movie") %>
-
   </div>
 
+  <!-- Ticket Quantity -->
   <div>
-    <%= form.label :confirmation_number, style: "display: block" %>
+    <%= form.label :quantity, "Number of Tickets", style: "display: block" %>
+    <%= form.number_field :quantity, min: 1, value: 1 %>
+  </div>
+
+  <!-- Confirmation Number (Read-Only) -->
+  <div>
+    <%= form.label :confirmation_number, "Confirmation Number", style: "display: block" %>
     <%= form.text_field :confirmation_number, value: SecureRandom.hex(10), readonly: true %>
   </div>
 
+  <!-- Ticket Status -->
   <div>
-    <%= form.label :status, style: "display: block" %>
-    <%= form.text_field :status %>
+    <%= form.label :status, "Status", style: "display: block" %>
+    <%= form.select :status, options_for_select([["Booked", "booked"], ["Cancelled", "cancelled"]]), {}, class: "status-select" %>
   </div>
 
+  <!-- Submit Button -->
   <div>
-    <%= form.submit %>
+    <%= form.submit "Purchase Ticket" %>
   </div>
 <% end %>

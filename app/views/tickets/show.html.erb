@@ -4,7 +4,8 @@
 
 <div>
   <%= link_to "Edit this ticket", edit_ticket_path(@ticket) %> |
-  <%= link_to "Back to tickets", tickets_path %>
+  <%= link_to "Back to tickets", admin_dashboard_path %>
 
-  <%= button_to "Destroy this ticket", @ticket, method: :delete %>
+  <%= button_to "Cancel this ticket", cancel_ticket_path(@ticket), method: :patch %>
+
 </div>

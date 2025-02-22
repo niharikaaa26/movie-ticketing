@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_02_16_183729) do
+ActiveRecord::Schema[8.0].define(version: 2025_02_21_044428) do
   create_table "admins", force: :cascade do |t|
     t.string "username"
     t.string "name"
@@ -41,9 +41,10 @@ ActiveRecord::Schema[8.0].define(version: 2025_02_16_183729) do
     t.date "date"
     t.time "time"
     t.integer "seats_available"
-    t.decimal "ticket_price"
+    t.decimal "ticket_price", precision: 10, scale: 2, default: "0.0", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.integer "available_seats", default: 0, null: false
     t.index ["movie_id"], name: "index_shows_on_movie_id"
   end
 
