@@ -1,5 +1,6 @@
 class ShowsController < ApplicationController
   before_action :set_show, only: %i[ show edit update destroy ]
+  before_action :validate_show_params, only: [:create, :update]
 
   # GET /shows or /shows.json
   def index
@@ -29,7 +30,7 @@ class ShowsController < ApplicationController
     @show = @movie.shows.build(show_params)        # Associate show with movie
   
     if @show.save
-      redirect_to movie_shows_path(@movie), notice: "Show created successfully."
+      redirect_to admin_dashboard_path, notice: "Show created successfully."
     else
       render :new, status: :unprocessable_entity
     end
@@ -39,7 +40,7 @@ class ShowsController < ApplicationController
   def update
     respond_to do |format|
       if @show.update(show_params)
-        format.html { redirect_to @show, notice: "Show was successfully updated." }
+        format.html { redirect_to admin_dashboard_path, notice: "Show was successfully updated." }
         format.json { render :show, status: :ok, location: @show }
       else
         format.html { render :edit, status: :unprocessable_entity }
@@ -52,7 +53,7 @@ class ShowsController < ApplicationController
   def destroy
     @show.destroy!
 
-    if current_user.username == "Admin"
+    if current_user&.username == "Admin"
       redirect_to admin_dashboard_path, notice: "Show was successfully destroyed."
     else
       respond_to do |format|
@@ -66,10 +67,17 @@ class ShowsController < ApplicationController
     # Use callbacks to share common setup or constraints between actions.
     def set_show
       @show = Show.find(params[:id])
+      #params.require(:show).permit(:available_seats, :ticket_price)
     end
 
     # Only allow a list of trusted parameters through.
     def show_params
       params.require(:show).permit(:movie_id, :date, :time, :seats_available, :ticket_price)
+    end
+
+    def validate_show_params
+      if params[:show][:seats_available].to_i < 0 || params[:show][:ticket_price].to_f < 0
+        redirect_to new_show_path, alert: "Seats and ticket price cannot be negative."
+      end
     end
 end

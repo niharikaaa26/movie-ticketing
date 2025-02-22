@@ -125,9 +125,8 @@
       <!-- Non-Admin View: Purchase tickets section -->
       <div class="show-details">
         <p><strong>Movie:</strong> <%= @show.movie.title %></p>
-        <p><strong>Date:</strong> <%= @show.date %></p>
-        <p><strong>Time:</strong> <%= @show.time %></p>
-
+        <p><strong>Date:</strong> <%= @show.date.strftime("%B %d, %Y") %></p>
+        <p><strong>Time:</strong> <%= @show.time.strftime("%H:%M:%S") %></p>
         <% if @show.movie.released? && @show.available? %>
           <%= form_with url: show_tickets_path(@show), method: :post, local: true do |f| %>
             <label for="quantity"><strong>Number of Tickets:</strong></label>
@@ -146,7 +145,7 @@
     <div class="action-links">
       <%= link_to "Back to Home", (current_user&.username == "Admin" ? admin_dashboard_path : home_index_path), class: "back-home" %>
       <%= link_to 'View My Booking History', tickets_user_path(current_user.id), class: "back-home" %>
-    </div> 
+    </div>
   </div>
 
 </body>
