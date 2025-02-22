@@ -4,12 +4,19 @@ class UsersController < ApplicationController
   # before_action :correct_user, only: %i[show edit update destroy]
 
   def show
-    redirect_to root_path unless current_user == @user
+    unless current_user == @user
+      redirect_to home_index_path , notice: 'You are not permitted to view this page'
+    end
   end
 
   def tickets
-    @user = User.find(params[:id])
-    @tickets = @user.tickets.includes(:show) # Fetch tickets with show details
+      @user = User.find(params[:id])
+      if current_user.id != @user.id && current_user.username != 'Admin'
+        flash[:alert] = "Access denied!"
+        redirect_to home_index_path, notice: 'Access denied!'
+      else
+        @tickets = @user.tickets.includes(:show) # Fetch tickets with show details
+     end
   end
   
   def new
@@ -17,6 +24,10 @@ class UsersController < ApplicationController
   end
 
   def edit
+    if current_user != @user && current_user.username != 'Admin'
+      flash[:alert] = "Access denied!"
+      redirect_to home_index_path, notice: 'Access denied!'
+    end
   end
 
   def create

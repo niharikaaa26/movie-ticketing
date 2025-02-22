@@ -1,7 +1,7 @@
 class Admin::DashboardController < ApplicationController
   def index
     if current_user.username != "Admin"
-      redirect_to root_path
+      redirect_to home_index_path, notice: 'You are not permitted to view this page!'
     end
 
     @movies = Movie.all

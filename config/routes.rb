@@ -3,6 +3,7 @@ Rails.application.routes.draw do
 
   get "signup", to: "users#new", as: "user_signup"
   post "signup", to: "users#create"
+  get "cancel-ticket/:id", to: "tickets#cancel", as: "cancel_ticket"
 
   get "login", to: "sessions#new", as: "user_login"
   post "login", to: "sessions#create"
