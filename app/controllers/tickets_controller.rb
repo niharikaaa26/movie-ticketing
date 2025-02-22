@@ -25,42 +25,33 @@ class TicketsController < ApplicationController
 
 
   def create
-    Rails.logger.debug "Params received: #{params.inspect}"
+    @show = Show.find(params[:ticket] ? params[:ticket][:show_id] : params[:show_id])  # Admin uses params[:ticket][:show_id], User uses params[:show_id]
+    quantity = params[:ticket] ? params[:ticket][:quantity].to_i : params[:quantity].to_i   # Same for quantity field
 
-    # Validate presence of show_id
-    unless params[:ticket] && params[:ticket][:show_id].present?
-      redirect_to new_ticket_path, alert: "Please select a valid show." and return
-    end
-
-    @show = Show.find_by(id: params[:ticket][:show_id])
-    unless @show
-      redirect_to shows_path, alert: "Selected show does not exist." and return
-    end
-
-    # Ensure quantity is valid
-    quantity = params[:ticket][:quantity].to_i
     if quantity <= 0
-      redirect_to new_ticket_path, alert: "Please select at least 1 ticket." and return
+      redirect_to show_path(@show), alert: "Please select a valid quantity."
+      return
     end
 
-    # Validate if user is selected
-    user = User.find_by(id: params[:ticket][:user_id])
-    unless user
-      redirect_to new_ticket_path, alert: "Please select a valid user." and return
-    end
+    Rails.logger.debug "Show: #{@show.inspect}"
+    Rails.logger.debug "Quantity: #{quantity}"
 
-    # Ensure enough seats are available
+    # Check if the movie is released, the show is available, and enough seats are available
     if @show.movie.released? && @show.available? && @show.seats_available >= quantity
       Ticket.transaction do
         quantity.times do
-          ticket = @show.tickets.new(user: user, status: 'Booked')
+          ticket = @show.tickets.new(user: current_user, status: 'Booked')
 
           # Generate unique confirmation number
           begin
             ticket.confirmation_number = SecureRandom.hex(10)
           end while Ticket.exists?(confirmation_number: ticket.confirmation_number)
 
-          ticket.save!
+          if ticket.save
+            Rails.logger.debug "Ticket saved: #{ticket.inspect}"
+          else
+            Rails.logger.debug "Ticket failed to save: #{ticket.errors.full_messages}"
+          end
         end
 
         # Deduct seats from the show
@@ -69,10 +60,9 @@ class TicketsController < ApplicationController
 
       redirect_to show_path(@show), notice: "#{quantity} ticket(s) purchased successfully!"
     else
-      redirect_to new_ticket_path, alert: "Not enough tickets available."
+      redirect_to show_path(@show), alert: "Not enough tickets available."
     end
   end
-
 
   def edit
     @ticket = Ticket.find(params[:id])
@@ -122,12 +112,9 @@ class TicketsController < ApplicationController
     end
   end
 
-
   def set_ticket
     @ticket = Ticket.find(params[:id])
   end
-
-
 
   private
 
