@@ -98,42 +98,6 @@
 
   <h1>Show Details</h1>
 
-    <% if current_user&.username == "Admin" %>
-      <!-- Admin View: Table of all available shows for the movie -->
-      <div class="show-details">
-        <h2>Available Shows for <%= @show.movie.title %></h2>
-        <table style="width: 100%; border-collapse: collapse;">
-          <thead>
-            <tr>
-              <th>Date</th>
-              <th>Time</th>
-              <th>Seats Available</th>
-              <th>Screen</th>
-              <th>Ticket Price</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><%= @show.date %></td>
-              <td><%= @show.time %></td>
-              <td><%= @show.seats_available %></td>
-              <td><%= @show.screen.name %></td>
-              <td>$<%= @show.ticket_price %></td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    <% else %>
-      <!-- Non-Admin View: Purchase tickets section -->
-      <div class="show-details">
-        <p><strong>Movie:</strong> <%= @show.movie.title %></p>
-        <p><strong>Date:</strong> <%= @show.date.strftime("%B %d, %Y") %></p>
-        <p><strong>Time:</strong> <%= @show.time.strftime("%H:%M:%S") %></p>
-        <p><strong>Screen:</strong> <%= @show.screen.name %></p>
-        <% if @show.movie.released? && @show.available? %>
-          <%= form_with url: show_tickets_path(@show), method: :post, local: true do |f| %>
-            <label for="quantity"><strong>Number of Tickets:</strong></label>
-            <%= f.number_field :quantity, in: 1..@show.seats_available, value: 1, required: true, id: "ticket-quantity" %>
   <% if current_user&.username == "Admin" %>
     <!-- Admin View: Table of all available shows for the movie -->
     <div class="show-details">
@@ -144,6 +108,7 @@
           <th>Date</th>
           <th>Time</th>
           <th>Seats Available</th>
+          <th>Screen</th>
           <th>Ticket Price</th>
         </tr>
         </thead>
@@ -152,6 +117,7 @@
           <td><%= @show.date %></td>
           <td><%= @show.time %></td>
           <td><%= @show.seats_available %></td>
+          <td><%= @show.screen.name %></td>
           <td>$<%= @show.ticket_price %></td>
         </tr>
         </tbody>
@@ -163,6 +129,7 @@
       <p><strong>Movie:</strong> <%= @show.movie.title %></p>
       <p><strong>Date:</strong> <%= @show.date.strftime("%B %d, %Y") %></p>
       <p><strong>Time:</strong> <%= @show.time.strftime("%H:%M:%S") %></p>
+      <p><strong>Screen:</strong> <%= @show.screen.name %></p>
       <% if @show.movie.released? && @show.available? %>
         <%= form_with url: show_tickets_path(@show), method: :post, local: true do |f| %>
           <label for="quantity"><strong>Number of Tickets:</strong></label>
