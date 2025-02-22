@@ -108,6 +108,7 @@
           <th>Date</th>
           <th>Time</th>
           <th>Seats Available</th>
+          <th>Screen</th>
           <th>Ticket Price</th>
         </tr>
         </thead>
@@ -116,6 +117,7 @@
           <td><%= @show.date %></td>
           <td><%= @show.time %></td>
           <td><%= @show.seats_available %></td>
+          <td><%= @show.screen.name %></td>
           <td>$<%= @show.ticket_price %></td>
         </tr>
         </tbody>
@@ -127,6 +129,7 @@
       <p><strong>Movie:</strong> <%= @show.movie.title %></p>
       <p><strong>Date:</strong> <%= @show.date.strftime("%B %d, %Y") %></p>
       <p><strong>Time:</strong> <%= @show.time.strftime("%H:%M:%S") %></p>
+      <p><strong>Screen:</strong> <%= @show.screen.name %></p>
       <% if @show.movie.released? && @show.available? %>
         <%= form_with url: show_tickets_path(@show), method: :post, local: true do |f| %>
           <label for="quantity"><strong>Number of Tickets:</strong></label>

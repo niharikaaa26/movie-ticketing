@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_02_21_044428) do
+ActiveRecord::Schema[8.0].define(version: 2025_02_22_221035) do
   create_table "admins", force: :cascade do |t|
     t.string "username"
     t.string "name"
@@ -36,6 +36,14 @@ ActiveRecord::Schema[8.0].define(version: 2025_02_21_044428) do
     t.datetime "updated_at", null: false
   end
 
+  create_table "screens", force: :cascade do |t|
+    t.string "name"
+    t.string "location"
+    t.integer "capacity"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+  end
+
   create_table "shows", force: :cascade do |t|
     t.integer "movie_id", null: false
     t.date "date"
@@ -45,7 +53,9 @@ ActiveRecord::Schema[8.0].define(version: 2025_02_21_044428) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.integer "available_seats", default: 0, null: false
+    t.integer "screen_id", null: false
     t.index ["movie_id"], name: "index_shows_on_movie_id"
+    t.index ["screen_id"], name: "index_shows_on_screen_id"
   end
 
   create_table "tickets", force: :cascade do |t|
@@ -80,6 +90,7 @@ ActiveRecord::Schema[8.0].define(version: 2025_02_21_044428) do
   end
 
   add_foreign_key "shows", "movies"
+  add_foreign_key "shows", "screens"
   add_foreign_key "tickets", "shows"
   add_foreign_key "tickets", "users"
 end

@@ -72,7 +72,7 @@ class ShowsController < ApplicationController
 
     # Only allow a list of trusted parameters through.
     def show_params
-      params.require(:show).permit(:movie_id, :date, :time, :seats_available, :ticket_price)
+      params.require(:show).permit(:movie_id, :screen_id, :date, :time, :seats_available, :ticket_price)
     end
 
     def validate_show_params
