@@ -20,6 +20,25 @@ Welcome to the Movie Ticketing System documentation! This system is designed for
 The Movie Ticketing System is a web application that simplifies the process of browsing movies and purchasing tickets. Below is an overview of the key components of the system:
 
 ---
+## Installation
+
+1. Clone the repo: 
+```
+git clone https://github.ncsu.edu/nmaruva/CSC_517_Spring2025_Program_2_RoR.git
+```
+---
+
+2. Install dependencides
+```
+cd CSC_517_Spring2025_Program_2_RoR
+bundle install
+```
+
+3.	Set up the database:
+```
+rails  db:migrate
+```
+-----
 
 ### **User Roles**
 - **Admin:** The admin has full control over the system and can perform CRUD operations on movies, shows, users, and tickets.
@@ -28,93 +47,63 @@ The Movie Ticketing System is a web application that simplifies the process of b
         email id: admin@example.com
         password: SecurePass123
 
+-Functions:
+  -Manage movies, shows, users, and tickets.
+  -Perform CRUD operations on movies, shows, users, and tickets.
+  -View all registered users and bookings.
+
 - **User:** Users can browse available movies, view their booking history, and purchase tickets for available shows.
+- Functions:
+  -Browse available movies and view details.
+  -Purchase tickets and manage bookings.
+  -View and cancel booked tickets.
+  -Edit profile details.
 
 ---
 
-### **Core Features**
+## **Features**  
 
-#### **Admin Functions:**
-- **Login:** Admin logs in using their username (email) and password.
-- **Profile Management:** Admin can edit their profile but cannot change ID, username, or password.
-- **Movie Management:** Admin can create, view, edit, or delete movies.
-- **Show Management:** Admin can create, view, edit, or delete shows for each movie.
-- **User Management:** Admin can create, view, edit, and delete user accounts.
-- **Ticket Management:** Admin can view, create, edit, and delete tickets.
-- **View All Users:** Admin can view all registered users on the platform.
-- **View All Bookings:** Admin can list all tickets booked by users.
+### **Movie & Show Management**  
+- **View Movies**: Browse all available movies with details (title, genre, duration, language, rating, release date).  
+- **View Shows**: Check showtimes for movies, including date, time, available seats, and ticket price.  
 
-#### **User Functions:**
-- **User Registration and Login:** Users can sign up and log in to the system securely.
-- **Profile Management:** Users can edit their profiles, but they cannot update their ID.
-- **Browse Movies:** Users can see a list of available movies with their details (title, genre, rating, etc.).
-- **View Shows:** Users can view available shows for a selected movie, including showtimes and seat availability.
-- **Ticket Purchase:** Users can book tickets for available shows.
-- **Booking History:** Users can view their past bookings and cancel them.
-- **Cancel Tickets:** Users can cancel a ticket, adjusting seat availability accordingly.
+### **Ticket Booking**  
+- **Book Tickets**: Select a movie, choose a showtime, and purchase tickets. Total cost is calculated dynamically.  
+- **Cancel Tickets**: Users can cancel booked tickets, and seat availability updates accordingly.  
+- **View Booking History**: Users can track their bookings.  
 
----
+### **User Management**  
+- **User Registration & Login**: Secure sign-up and login using session management.  
+- **Edit Profile**: Users can update their personal information .  
+- **Delete Account**: Users can delete their account, which removes all associated tickets.  
 
-### **Movie**
-The Movie component stores information about movies in the system, such as:
-- **ID**
-- **Title**
-- **Genre**
-- **Duration (minutes)**
-- **Language**
-- **Rating (G, PG, R, etc.)**
-- **Release Date**
+### **Admin Privileges**  
+- **Admin Dashboard**: Manage users, movies, shows, and tickets.  
+- **User Management**: Create, view, edit, and delete users.  
+- **Movie Management**: Add, edit, and delete movies (deleting a movie removes all its associated shows).  
+- **Show Management**: Create, edit, and delete show schedules.  
+- **Ticket Management**: View all user bookings.  
 
----
+----
 
-### **Show**
-Each movie will have multiple showings (shows), and users can choose a show to book tickets for:
-- **Show ID**
-- **Movie ID**
-- **Date**
-- **Time**
-- **Seats Available**
-- **Ticket Price**
+## **Usage Guide**  
 
----
+### **User Actions**  
+- **Sign Up:** Register for an account on the homepage.  
+- **Login:** Enter credentials on the login page.  
+- **Browse Movies:** Click **"Movies"** to see available films.  
+- **View Shows:** Select a movie to view its showtimes.  
+- **Book Tickets:** Choose a show and number of seats, then confirm payment.  
+- **Cancel Tickets:** Go to **"My Bookings"** and select **"Cancel"** next to a ticket.  
 
-### **Ticket**
-Tickets represent bookings for shows and contain details of the purchase:
-- **Ticket ID**
-- **User ID**
-- **Show ID**
-- **Confirmation Number**
-- **Status** (Booked/Cancelled)
+### **Admin Actions**  
+- **Manage Users:** Go to **"Admin Dashboard" → "Users"** to add, edit, or delete users.  
+- **Manage Movies:** Go to **"Movies"** to add, edit, or delete movie entries.  
+- **Manage Shows:** Go to **"Shows"** to schedule, edit, or delete shows.  
+- **Manage Tickets:** Go to **"Tickets"** to view all bookings.  
 
----
-
-### **General Requirements**
-- **User Page:** The home page allows users to:
-    - View and edit their profiles.
-    - Browse available movies and view detailed show information.
-    - Purchase tickets for available movies.
-    - View booking history and cancel tickets if needed.
-  
-- **Admin Page:** The admin home page allows the admin to:
-    - Edit their profile.
-    - View and manage users, movies, shows, and tickets.
-  
-- **Booking Process:** The ticket purchase page allows users to:
-    - Select a movie.
-    - Choose a show.
-    - View available seats.
-    - Proceed with the booking by providing necessary information (e.g., credit card details).
-    - Display total charges before completing the transaction.
-
-- **Seat Availability:** After booking or canceling a ticket, the seat count for a show is updated accordingly.
-
-- **Validations:** The system ensures that all fields have valid values (e.g., valid email format, price cannot be negative).
-
----
-
-### **Bonus Features**
-**Extra Credit Options (5 points each):**
-- **Search Function for Admin:** Implement a search function to find users who booked tickets for a particular movie. Display the show details they booked.
-- **Multiple Screens per Movie:** Implement the ability to have multiple screens for a movie. Each screen can host multiple showings for that movie.
-
----
+### **Bonus Features**  
+- **Search for Users Who Booked a Movie:** Admins can enter a movie title in the search bar to find users who booked tickets.  
+- **Multiple Screens per Movie:** Each movie can have multiple screens with different showtimes.
+ 
+-----
