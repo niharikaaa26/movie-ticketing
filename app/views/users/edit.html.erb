@@ -190,7 +190,7 @@
         </div>
       <% end %>
       <div class="auth-links">
-        <%= link_to "Back to Profile", @user %> |
+        <%= link_to "Back to Profile", current_user&.username == "Admin" ? admin_dashboard_path : @user %> |
         <%= link_to "Back to Home",(current_user&.username == "Admin" ? admin_dashboard_path : home_index_path) %>
         <%# <%= link_to "Back to users", users_path %> 
       </div>
