@@ -26,7 +26,6 @@ The Movie Ticketing System is a web application that simplifies the process of b
 ```
 git clone https://github.ncsu.edu/nmaruva/CSC_517_Spring2025_Program_2_RoR.git
 ```
----
 
 2. Install dependencides
 ```
@@ -40,24 +39,30 @@ rails  db:migrate
 ```
 -----
 
-### **User Roles**
-- **Admin:** The admin has full control over the system and can perform CRUD operations on movies, shows, users, and tickets.
-- Admin login details:
-  
+## **User Roles**  
+
+### **Admin**  
+The admin has full control over the system and can perform CRUD operations on movies, shows, users, and tickets.  
+
+#### **Admin Login Details**  
+
         email id: admin@example.com
         password: SecurePass123
 
--Functions:
-  -Manage movies, shows, users, and tickets.
-  -Perform CRUD operations on movies, shows, users, and tickets.
-  -View all registered users and bookings.
+#### **Functions**  
+- Manage movies, shows, users, and tickets.  
+- Perform CRUD operations on movies, shows, users, and tickets.  
+- View all registered users and bookings.  
 
-- **User:** Users can browse available movies, view their booking history, and purchase tickets for available shows.
-- Functions:
-  -Browse available movies and view details.
-  -Purchase tickets and manage bookings.
-  -View and cancel booked tickets.
-  -Edit profile details.
+### **User**  
+Users can browse available movies, view their booking history, and purchase tickets for available shows.  
+
+#### **Functions**  
+- Browse available movies and view details.  
+- Purchase tickets and manage bookings.  
+- View and cancel booked tickets.  
+- Edit profile details.  
+
 
 ---
 
