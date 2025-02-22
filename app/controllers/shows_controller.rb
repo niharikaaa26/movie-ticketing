@@ -27,7 +27,7 @@ class ShowsController < ApplicationController
     @show = @movie.shows.build(show_params)        # Associate show with movie
   
     if @show.save
-      redirect_to movie_shows_path(@movie), notice: "Show created successfully."
+      redirect_to admin_dashboard_path, notice: "Show created successfully."
     else
       render :new, status: :unprocessable_entity
     end
@@ -37,7 +37,7 @@ class ShowsController < ApplicationController
   def update
     respond_to do |format|
       if @show.update(show_params)
-        format.html { redirect_to @show, notice: "Show was successfully updated." }
+        format.html { redirect_to admin_dashboard_path, notice: "Show was successfully updated." }
         format.json { render :show, status: :ok, location: @show }
       else
         format.html { render :edit, status: :unprocessable_entity }

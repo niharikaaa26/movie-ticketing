@@ -117,7 +117,7 @@
 
         <div>
             <%= form.label :duration, "Duration" %>
-            <%= form.number_field :duration, id: :movie_duration %>
+            <%= form.number_field :duration, id: :movie_duration, min: 0.1, step: 0.1 %>
         </div>
 
         <div>
