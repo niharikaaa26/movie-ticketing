@@ -130,12 +130,12 @@ rails db:migrate
 ```
 bundle install
 ```
-3)Set up the test environment:
+3) Set up the test environment:
 ```
 rails db:migrate RAILS_ENV=test
 rails db:test:prepare
 ```
-5) Run the test cases:
+4) Run the test cases:
    
    For Movies model:
 ```
