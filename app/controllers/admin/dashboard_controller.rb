@@ -7,6 +7,7 @@ class Admin::DashboardController < ApplicationController
     @movies = Movie.all
     @shows = Show.all
     @users = User.all
+    @screen = Screen.all
 
     if params[:search].present?
       # Search for tickets based on the movie title
