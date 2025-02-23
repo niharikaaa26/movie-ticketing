@@ -105,10 +105,44 @@ Users can browse available movies, view their booking history, and purchase tick
 - **Manage Users:** Go to **"Admin Dashboard" → "Users"** to add, edit, or delete users.  
 - **Manage Movies:** Go to **"Movies"** to add, edit, or delete movie entries.  
 - **Manage Shows:** Go to **"Shows"** to schedule, edit, or delete shows.  
-- **Manage Tickets:** Go to **"Tickets"** to view all bookings.  
+- **Manage Tickets:** Go to **"Tickets"** to view all bookings.
+
+----
 
 ### **Bonus Features**  
 - **Search for Users Who Booked a Movie:** Admins can enter a movie title in the search bar to find users who booked tickets.  
 - **Multiple Screens per Movie:** Each movie can have multiple screens with different showtimes.
  
 -----
+## RSpec
+
+Model covered: Movie
+
+Controller covered: Movie
+
+To set up:
+
+1) After cloning the repo:
+```
+rails db:migrate
+```
+2) Install the gems
+```
+bundle install
+```
+3)Set up the test environment:
+```
+rails db:migrate RAILS_ENV=test
+rails db:test:prepare
+```
+5) Run the test cases:
+   
+   For Movies model:
+```
+rspec spec/models/movie_spec.rb
+```
+   For Movies controller:
+```
+rspec spec/controllers/movies_controller_spec.rb
+```
+
