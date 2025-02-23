@@ -27,7 +27,8 @@ class TicketsController < ApplicationController
   def create
     @show = Show.find(params[:ticket] ? params[:ticket][:show_id] : params[:show_id])  # Admin uses params[:ticket][:show_id], User uses params[:show_id]
     quantity = params[:ticket] ? params[:ticket][:quantity].to_i : params[:quantity].to_i   # Same for quantity field
-
+    user_id = params[:ticket] ? params[:ticket][:user_id] : current_user.id
+    user = User.find_by(id: user_id)
     if quantity <= 0
       redirect_to show_path(@show), alert: "Please select a valid quantity."
       return
@@ -40,7 +41,7 @@ class TicketsController < ApplicationController
     if @show.movie.released? && @show.available? && @show.seats_available >= quantity
       Ticket.transaction do
         quantity.times do
-          ticket = @show.tickets.new(user: current_user, status: 'Booked')
+          ticket = @show.tickets.new(user: user, status: 'Booked')
 
           # Generate unique confirmation number
           begin

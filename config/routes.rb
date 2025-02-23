@@ -28,6 +28,7 @@ Rails.application.routes.draw do
     end
   end
 
+
   resources :shows
   resources :movies
   resources :admins, only: [:index, :show, :edit, :update]
