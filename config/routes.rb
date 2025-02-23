@@ -31,6 +31,7 @@ Rails.application.routes.draw do
 
   resources :shows
   resources :movies
+  resources :screens
   resources :admins, only: [:index, :show, :edit, :update]
   resources :home, only: [:index]
 

@@ -131,9 +131,10 @@
 
 <!-- Movie Management Section -->
 <div class="section-header">
-  <h2>New Movie</h2>
+  <h2>Movie Details</h2>
         <%= link_to "New Movie", new_movie_path, class: 'btn new-show-btn'  %>
 </div>
+
    <table class="show-table">
       <thead>
         <tr>
@@ -168,7 +169,9 @@
 <!-- Show Management Section -->
 <div class="section-header">
   <h2>Show Details</h2>
+    <%= link_to 'Manage Screens', screens_path, class: 'btn new-show-btn' %> <!-- Button manage screens -->
   <%= link_to 'Add New Show', new_show_path, class: 'btn new-show-btn' %> <!-- Button to add new show -->
+
 </div>
 
 
