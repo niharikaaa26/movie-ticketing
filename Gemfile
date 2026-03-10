@@ -69,4 +69,4 @@ end
 gem 'byebug', group: [:development, :test]
 
 gem "rspec-rails", "~> 7.1"
-gem "factory_bot_rails", "~> 6.4"
+gem "factory_bot_rails", "~> 6.5"
